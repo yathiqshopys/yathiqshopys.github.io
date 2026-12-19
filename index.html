@@ -32,7 +32,7 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 .menu a{font-size:17px;font-weight:500;text-transform:uppercase;white-space:nowrap;color:var(--ink);padding:6px 0;border-bottom:2px solid transparent}
 .menu a:hover,.menu a.on{color:var(--g);border-color:var(--g)}
 .hero{position:relative;margin-top:6px}
-.bn{position:relative;overflow:hidden;background:var(--g);color:#fff;aspect-ratio:5/2;min-height:260px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:20px;padding:0 6%}
+.bn{position:relative;overflow:hidden;background:var(--g);color:#fff;aspect-ratio:21/9;min-height:240px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:20px;padding:0 6%}
 .bn>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
 .bn>img.on{opacity:1}
 .dots{position:absolute;left:0;right:0;bottom:14px;display:none;justify-content:center;gap:8px;z-index:2}
@@ -156,7 +156,7 @@ footer a{display:block;padding:4px 0}
 
 <section class="hero" id="top"><div class="w">
   <div class="bn" id="bn">
-    <!-- ব্যানার ছবি: ওপরে BANNERS লিস্টে নাম দিন (প্রস্তাবিত সাইজ ১৭০০×৬৮০ px) -->
+    <!-- ব্যানার ছবি: ওপরে BANNERS লিস্টে নাম দিন (প্রস্তাবিত সাইজ ১৭০০×৬৮০ px / 21:9) -->
     <div class="dots" id="dots"></div>
     <div class="bc">
       <h1 data-i="h1">প্রতিদিনের স্টাইল, সেরা কোয়ালিটিতে</h1>
@@ -246,7 +246,8 @@ const FB="", YT="", TT="";   // নিজের Facebook / YouTube / TikTok প�
 const DEV_FB="";   // ডেভেলপারের Facebook প্রোফাইল লিংক (যেমন "https://www.facebook.com/...") — বসালে নামে ক্লিক করলে সেখানে যাবে
 // পেমেন্ট/ব্যাংক লোগো: ছবি pay/ ফোল্ডারে রাখুন (যেমন pay/bkash.png). ছবি না থাকলে নাম লেখা দেখাবে।
 const PAYS=[["Visa","visa"],["Mastercard","mastercard"],["American Express","amex"],["bKash","bkash"],["Nagad","nagad"],["Rocket","rocket"],["Upay","upay"],["DBBL Nexus","dbbl"],["BRAC Bank","brac"],["City Touch","citytouch"],["Bank Asia","bankasia"],["MTB","mtb"],["IFIC","ific"],["Islami Bank","islami"]];
-const BANNERS = ["Banner 1.jpeg","Banner 2.jpeg","Banner 3.jpeg","Banner 4.jpeg"];   // ব্যানার ছবি (GitHub-এ যে নামে আপলোড করেছেন)
+// GitHub রিপোজিটরিতে ব্যানার যে নামে ও ফোল্ডারে আছে ঠিক সেটাই দিন (যেমন "Banner 1.jpg" বা "assets/banner-1.jpg")
+const BANNERS = ["Banner 1.jpg","Banner 2.jpg","Banner 3.jpg","Banner 4.jpg"];
 const CATS = ["সব","জিন্স","টি-শার্ট","পোলো","ক্যাপ","পারফিউম"];
 // img: নিজের ছবির লিংক বা ফাইল (যেমন "img/jeans1.jpg"). খালি থাকলে ইমোজি দেখাবে।
 const P = [
@@ -382,28 +383,40 @@ $("#go").onclick=()=>{
   const txt=`নতুন অর্ডার (Yathiq Shop)\n${lines}\n\nসাবটোটাল: ${fmtW(k.sub)}\nডেলিভারি: ${k.free?"ফ্রি":fmtW(k.dl)}\nমোট: ${fmtW(k.tot)}\n\nনাম: ${nm}\nমোবাইল: ${ph}\nঠিকানা: ${ad}\nপেমেন্ট: ক্যাশ অন ডেলিভারি`;
   window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(txt),"_blank");
 };
+/* ব্যানার লোডার: .jpg/.jpeg/.png fallback + রুট/assets পাথ চেক */
 (function(){
-  const bn=$("#bn"), dots=$("#dots"), imgs=[]; let cur=0, timer;
+  const bn=$("#bn"), dots=$("#dots"), items=[]; let cur=0, timer;
+  const candidates=src=>{
+    if(/^https?:\/\//i.test(src)||src.includes("/"))return [src];
+    const base=src.replace(/\.(jpe?g|png|webp)$/i,"");
+    return [src,base+".jpg",base+".jpeg",base+".png","assets/"+src,"images/"+src].filter((v,i,a)=>a.indexOf(v)===i);
+  };
   function show(i){
-    const L=imgs.filter(x=>x.ok); if(!L.length)return;
+    const L=items.filter(x=>x.ok); if(!L.length)return;
     cur=(i+L.length)%L.length;
     L.forEach((x,j)=>x.el.classList.toggle("on",j===cur));
     [...dots.children].forEach((d,j)=>d.classList.toggle("on",j===cur));
   }
   function build(){
-    const L=imgs.filter(x=>x.ok);
+    const L=items.filter(x=>x.ok);
     dots.innerHTML=L.map((_,j)=>`<button aria-label="${t("bnr")} ${j+1}" data-d="${j}"></button>`).join("");
     bn.classList.toggle("has-img",L.length>0);
     show(0); clearInterval(timer);
     if(L.length>1)timer=setInterval(()=>show(cur+1),4500);
   }
   BANNERS.forEach((src,i)=>{
+    const list=candidates(src);
     const el=new Image(), o={el,ok:false};
+    let idx=0;
     el.alt="Yathiq Shop "+t("bnr")+" "+(i+1);
     el.onload=()=>{o.ok=true;build()};
-    el.onerror=()=>el.remove();
-    el.src=encodeURI(src);
-    bn.insertBefore(el,bn.firstChild); imgs.push(o);
+    el.onerror=()=>{
+      idx++;
+      if(idx<list.length)el.src=encodeURI(list[idx]);
+      else el.remove();
+    };
+    el.src=encodeURI(list[0]);
+    bn.insertBefore(el,bn.firstChild); items.push(o);
   });
   dots.onclick=e=>{const i=e.target.dataset.d;if(i!=null){show(+i);clearInterval(timer)}};
 })();
