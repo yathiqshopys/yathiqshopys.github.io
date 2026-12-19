@@ -25,6 +25,8 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 .call b{font-size:17px;color:var(--ink)}
 .cartbtn{position:relative;background:var(--g);color:#fff;padding:10px 16px;border-radius:999px;font-weight:600}
 .cartbtn b{background:#fff;color:var(--g);border-radius:999px;padding:0 7px;margin-left:6px;font-size:13px}
+.lang{border:1px solid var(--g);background:#fff;color:var(--g);font-weight:700;padding:9px 16px;border-radius:3px;white-space:nowrap}
+.lang:hover{background:var(--g3)}
 .menu{background:#faf9f6;border-top:1px solid var(--line)}
 .menu .w{display:flex;gap:36px;overflow-x:auto;height:60px;align-items:center;scrollbar-width:none}
 .menu a{font-size:17px;font-weight:500;text-transform:uppercase;white-space:nowrap;color:var(--ink);padding:6px 0;border-bottom:2px solid transparent}
@@ -57,21 +59,22 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px auto}
 .trust div{background:var(--g3);border-radius:10px;padding:14px;font-size:14px}
 .trust b{display:block;color:var(--g)}
-h2{font-size:26px;margin:36px 0 14px;color:var(--g)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+h2{font-size:26px;margin:36px 0 14px;color:var(--g);text-align:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:18px}
 .chip{background:var(--sil);padding:9px 18px;border-radius:999px;font-weight:600;color:var(--ink)}
 .chip.on{background:var(--g);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
-.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:0;padding:10px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
 .ph{aspect-ratio:1;display:grid;place-items:center;font-size:64px;background:linear-gradient(145deg,var(--g3),#cfe0d5);position:relative}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tag{position:absolute;top:10px;left:10px;background:var(--g);color:#fff;font-size:12px;padding:2px 9px;border-radius:6px;z-index:1}
-.info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
-.info h3{font-size:15px}
+.tag{position:absolute;top:8px;right:8px;background:#fff;color:var(--g);border:1px solid var(--g);font-size:12px;padding:1px 8px;z-index:1}
+.off{position:absolute;top:8px;left:8px;background:var(--g);color:#fff;font-size:13px;padding:2px 7px;z-index:1}
+.info{padding:12px 0 0;display:flex;flex-direction:column;gap:8px;flex:1}
+.info h3{font-size:17px;font-weight:400}
 .cat{font-size:12px;color:var(--mut)}
-.pr{font-size:18px;font-weight:800;color:var(--g)}
-.pr s{font-size:13px;color:var(--mut);font-weight:400;margin-left:6px}
-.add{margin-top:auto;background:var(--g);color:#fff;padding:10px;border-radius:8px;font-weight:600}
+.pr{text-align:center;font-size:18px;font-weight:400;color:var(--ink)}
+.pr s{font-size:18px;color:#d11;font-weight:400;margin-left:10px}
+.add{margin-top:auto;background:var(--g);color:#fff;padding:12px;border-radius:2px;font-size:16px;font-weight:500}
 .add:hover{background:var(--g2)}
 .combo{background:var(--sil);border-left:6px solid var(--g);border-radius:10px;padding:22px 24px;margin:34px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 .combo h3{font-size:22px;color:var(--g)}
@@ -103,21 +106,22 @@ footer a{display:block;padding:2px 0}
 .msg{color:#b42318;font-size:13px;min-height:16px}
 .empty{padding:40px 10px;text-align:center;color:var(--mut)}
 @media(min-width:761px){.cartbtn{display:none}}
-@media(max-width:760px){.bn{grid-template-columns:1fr;padding:32px 22px;aspect-ratio:auto}.bn.has-img{aspect-ratio:16/9;min-height:0;padding:0}.mark{display:none}.trust{grid-template-columns:1fr 1fr}.btn.alt{margin:8px 0 0}.nav{height:64px;gap:10px}.logo img{height:44px}.search input{height:44px}.call{display:none}.menu .w{gap:22px;height:50px}.fc{display:none}}
+@media(max-width:760px){.bn{grid-template-columns:1fr;padding:32px 22px;aspect-ratio:auto}.bn.has-img{aspect-ratio:16/9;min-height:0;padding:0}.mark{display:none}.trust{grid-template-columns:1fr 1fr}.btn.alt{margin:8px 0 0}.nav{height:auto;flex-wrap:wrap;padding-top:8px;padding-bottom:8px;gap:8px}.logo{flex:1;white-space:nowrap}.logo img{height:40px}.search{order:5;flex:0 0 100%;max-width:none;margin:0}.search input{height:44px}.call{display:none}.lang{padding:7px 10px;font-size:13px}.menu .w{gap:22px;height:50px}.fc{display:none}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card{padding:6px}.info h3{font-size:14px}.pr,.pr s{font-size:15px}.pr s{margin-left:6px}}
 @media(prefers-reduced-motion:reduce){.dr{transition:none}}
 </style>
 </head>
 <body>
-<div class="top">সারা বাংলাদেশে হোম ডেলিভারি · ক্যাশ অন ডেলিভারি · ৩ পিস জিন্স কম্বোতে ডেলিভারি ফ্রি</div>
+<div class="top" data-i="top">সারা বাংলাদেশে হোম ডেলিভারি · ক্যাশ অন ডেলিভারি · ৩ পিস জিন্স কম্বোতে ডেলিভারি ফ্রি</div>
 <header><div class="w nav">
   <a class="logo" href="#top" aria-label="Yathiq Shop">
     <img src="ys-Photoroom.png" alt="Yathiq Shop" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Yathiq Shop'}))">
   </a>
-  <div class="search"><input id="q" type="search" placeholder="প্রোডাক্ট খুঁজুন…" aria-label="প্রোডাক্ট খুঁজুন"></div>
-  <a class="call" id="callb" href="#"><span>কল করুন</span><b>01629797938</b></a>
-  <button class="cartbtn" id="open">কার্ট<b id="cnt">0</b></button>
+  <div class="search"><input id="q" type="search" placeholder="প্রোডাক্ট খুঁজুন…" aria-label="প্রোডাক্ট খুঁজুন" data-ip="sph" data-ia="sph"></div>
+  <a class="call" id="callb" href="#"><span data-i="call">কল করুন</span><b>01629797938</b></a>
+  <button class="lang" id="lang" type="button" aria-label="Language / ভাষা">English</button>
+  <button class="cartbtn" id="open"><span data-i="cart">কার্ট</span><b id="cnt">0</b></button>
 </div>
-<nav class="menu" id="menu" aria-label="ক্যাটেগরি"><div class="w" id="menuw"></div></nav>
+<nav class="menu" id="menu" aria-label="ক্যাটেগরি" data-ia="menuAria"><div class="w" id="menuw"></div></nav>
 </header>
 
 <section class="hero" id="top"><div class="w">
@@ -125,9 +129,9 @@ footer a{display:block;padding:2px 0}
     <!-- ব্যানার ছবি: ওপরে BANNERS লিস্টে নাম দিন (প্রস্তাবিত সাইজ ১৭০০×৬৮০ px) -->
     <div class="dots" id="dots"></div>
     <div class="bc">
-      <h1>প্রতিদিনের স্টাইল, সেরা কোয়ালিটিতে</h1>
-      <p>জিন্স, টি-শার্ট, পোলো, ক্যাপ আর পারফিউম। অর্ডার করুন ঘরে বসে, পণ্য হাতে পেয়ে টাকা দিন।</p>
-      <a class="btn" href="#shop">কেনাকাটা শুরু করুন</a><a class="btn alt" href="#combo">কম্বো অফার</a>
+      <h1 data-i="h1">প্রতিদিনের স্টাইল, সেরা কোয়ালিটিতে</h1>
+      <p data-i="hp">জিন্স, টি-শার্ট, পোলো, ক্যাপ আর পারফিউম। অর্ডার করুন ঘরে বসে, পণ্য হাতে পেয়ে টাকা দিন।</p>
+      <a class="btn" href="#shop" data-i="b1">কেনাকাটা শুরু করুন</a><a class="btn alt" href="#combo" data-i="b2">কম্বো অফার</a>
     </div>
     <div class="mark" role="img" aria-label="Yathiq Y চিহ্ন"></div>
   </div>
@@ -135,54 +139,54 @@ footer a{display:block;padding:2px 0}
 
 <main class="w">
   <div class="trust">
-    <div><b>ক্যাশ অন ডেলিভারি</b>পণ্য হাতে পেয়ে পেমেন্ট</div>
-    <div><b>সারা দেশে ডেলিভারি</b>ঢাকায় ৭০ ৳, ঢাকার বাইরে ১৩০ ৳</div>
-    <div><b>সেরা কোয়ালিটি</b>বাছাই করা কাপড় ও ফিনিশিং</div>
-    <div><b>সহজ যোগাযোগ</b>WhatsApp-এ দ্রুত উত্তর</div>
+    <div><b data-i="t1">ক্যাশ অন ডেলিভারি</b><span data-i="t1d">পণ্য হাতে পেয়ে পেমেন্ট</span></div>
+    <div><b data-i="t2">সারা দেশে ডেলিভারি</b><span data-i="t2d">ঢাকায় ৭০ ৳, ঢাকার বাইরে ১৩০ ৳</span></div>
+    <div><b data-i="t3">সেরা কোয়ালিটি</b><span data-i="t3d">বাছাই করা কাপড় ও ফিনিশিং</span></div>
+    <div><b data-i="t4">সহজ যোগাযোগ</b><span data-i="t4d">WhatsApp-এ দ্রুত উত্তর</span></div>
   </div>
 
-  <h2 class="ctt">ক্যাটেগরি</h2>
+  <h2 class="ctt" data-i="cth">ক্যাটেগরি</h2>
   <div class="cts" id="cts"></div>
 
-  <h2 id="shop">আমাদের কালেকশন</h2>
+  <h2 id="shop" data-i="sh">আমাদের কালেকশন</h2>
   <div class="chips" id="chips"></div>
   <div class="grid" id="grid"></div>
 
   <div class="combo" id="combo">
-    <div><h3>৩ পিস জিন্স কম্বো অফার</h3><p>যেকোনো ৩টি জিন্স কিনলে ডেলিভারি চার্জ ফ্রি। কার্টে নিলেই অটো হিসাব হবে।</p></div>
-    <a class="btn" style="background:var(--g);color:#fff" href="#shop" data-cat="জিন্স">জিন্স দেখুন</a>
+    <div><h3 data-i="ch3">৩ পিস জিন্স কম্বো অফার</h3><p data-i="cp">যেকোনো ৩টি জিন্স কিনলে ডেলিভারি চার্জ ফ্রি। কার্টে নিলেই অটো হিসাব হবে।</p></div>
+    <a class="btn" style="background:var(--g);color:#fff" href="#shop" data-cat="জিন্স" data-i="cbtn">জিন্স দেখুন</a>
   </div>
 
-  <h2>ক্রেতারা যা বলছেন</h2>
+  <h2 data-i="rh">ক্রেতারা যা বলছেন</h2>
   <div class="rev">
-    <blockquote>ফিটিং আর কাপড় দুটোই ভালো। ডেলিভারিও দ্রুত পেয়েছি।<cite>রাকিব, ঢাকা</cite></blockquote>
-    <blockquote>ছবির সাথে পণ্য মিলে গেছে। ক্যাশ অন ডেলিভারি থাকায় ভরসা পেয়েছি।<cite>সুমন, চট্টগ্রাম</cite></blockquote>
-    <blockquote>পোলো শার্টের সাইজ চার্ট ঠিক ছিল, পরে আবার অর্ডার করব।<cite>ফাহিম, সিলেট</cite></blockquote>
+    <blockquote><span data-i="r1">ফিটিং আর কাপড় দুটোই ভালো। ডেলিভারিও দ্রুত পেয়েছি।</span><cite data-i="r1c">রাকিব, ঢাকা</cite></blockquote>
+    <blockquote><span data-i="r2">ছবির সাথে পণ্য মিলে গেছে। ক্যাশ অন ডেলিভারি থাকায় ভরসা পেয়েছি।</span><cite data-i="r2c">সুমন, চট্টগ্রাম</cite></blockquote>
+    <blockquote><span data-i="r3">পোলো শার্টের সাইজ চার্ট ঠিক ছিল, পরে আবার অর্ডার করব।</span><cite data-i="r3c">ফাহিম, সিলেট</cite></blockquote>
   </div>
 </main>
 
 <footer><div class="w">
-  <div><h4>Yathiq Shop</h4>মানসম্মত ফ্যাশন, সরাসরি আপনার দরজায়।</div>
-  <div><h4>তথ্য</h4><a href="#shop">সব প্রোডাক্ট</a><a href="#combo">কম্বো অফার</a><a href="#">রিটার্ন ও এক্সচেঞ্জ পলিসি</a><a href="#">প্রাইভেসি পলিসি</a></div>
-  <div><h4>যোগাযোগ</h4><a id="wa" href="#">WhatsApp: +8801629797938</a><a href="#">Facebook: Yathiq Shop</a></div>
+  <div><h4>Yathiq Shop</h4><span data-i="f1">মানসম্মত ফ্যাশন, সরাসরি আপনার দরজায়।</span></div>
+  <div><h4 data-i="f2h">তথ্য</h4><a href="#shop" data-i="f2a">সব প্রোডাক্ট</a><a href="#combo" data-i="f2b">কম্বো অফার</a><a href="#" data-i="f2c">রিটার্ন ও এক্সচেঞ্জ পলিসি</a><a href="#" data-i="f2d">প্রাইভেসি পলিসি</a></div>
+  <div><h4 data-i="f3h">যোগাযোগ</h4><a id="wa" href="#">WhatsApp: +8801629797938</a><a href="#">Facebook: Yathiq Shop</a></div>
 </div>
-<p class="copy">© 2026 Yathiq Shop. সর্বস্বত্ব সংরক্ষিত।</p></footer>
+<p class="copy" data-i="copy">© 2026 Yathiq Shop. সর্বস্বত্ব সংরক্ষিত।</p></footer>
 
-<button class="fc" id="fc" aria-label="কার্ট খুলুন"><i>🛒</i><em id="fct">0 TK</em><b id="fci">0 items</b></button>
+<button class="fc" id="fc" aria-label="কার্ট খুলুন" data-ia="fcAria"><i>🛒</i><em id="fct">0 TK</em><b id="fci">0 items</b></button>
 <div class="ov" id="ov"></div>
 <aside class="dr" id="dr" aria-label="কার্ট">
-  <div class="dh">আপনার কার্ট<button id="close" aria-label="বন্ধ করুন">×</button></div>
+  <div class="dh"><span data-i="dh">আপনার কার্ট</span><button id="close" aria-label="বন্ধ করুন" data-ia="close">×</button></div>
   <div class="items" id="items"></div>
   <div class="co" id="co">
-    <input id="nm" placeholder="আপনার নাম" autocomplete="name">
-    <input id="ph" type="tel" placeholder="মোবাইল নম্বর (01XXXXXXXXX)" autocomplete="tel">
-    <textarea id="ad" rows="2" placeholder="পূর্ণ ঠিকানা"></textarea>
-    <select id="zn"><option value="70">ঢাকার ভেতরে (৭০ ৳)</option><option value="130">ঢাকার বাইরে (১৩০ ৳)</option></select>
-    <div class="row"><span>সাবটোটাল</span><span id="sb">৳0</span></div>
-    <div class="row"><span>ডেলিভারি</span><span id="dl">৳0</span></div>
-    <div class="row t"><span>মোট</span><span id="tt">৳0</span></div>
+    <input id="nm" placeholder="আপনার নাম" data-ip="nm" autocomplete="name">
+    <input id="ph" type="tel" placeholder="মোবাইল নম্বর (01XXXXXXXXX)" data-ip="ph" autocomplete="tel">
+    <textarea id="ad" rows="2" placeholder="পূর্ণ ঠিকানা" data-ip="ad"></textarea>
+    <select id="zn"><option value="70" data-i="z70">ঢাকার ভেতরে (৭০ ৳)</option><option value="130" data-i="z130">ঢাকার বাইরে (১৩০ ৳)</option></select>
+    <div class="row"><span data-i="sb">সাবটোটাল</span><span id="sb">৳0</span></div>
+    <div class="row"><span data-i="dlv">ডেলিভারি</span><span id="dl">৳0</span></div>
+    <div class="row t"><span data-i="tot">মোট</span><span id="tt">৳0</span></div>
     <div class="msg" id="msg" role="alert"></div>
-    <button class="go" id="go">WhatsApp-এ অর্ডার কনফার্ম করুন</button>
+    <button class="go" id="go" data-i="go">WhatsApp-এ অর্ডার কনফার্ম করুন</button>
   </div>
 </aside>
 
@@ -193,8 +197,8 @@ const BANNERS = ["Banner 1.png","Banner 2.png"];   // ব্যানার ছ�
 const CATS = ["সব","জিন্স","টি-শার্ট","পোলো","ক্যাপ","পারফিউম"];
 // img: নিজের ছবির লিংক বা ফাইল (যেমন "img/jeans1.jpg"). খালি থাকলে ইমোজি দেখাবে।
 const P = [
- {id:1,n:"Kingfisher Regular Fit জিন্স",c:"জিন্স",p:1250,o:1590,e:"👖",img:"",t:"কম্বো"},
- {id:2,n:"Kingfisher Slim Fit জিন্স",c:"জিন্স",p:1290,o:1650,e:"👖",img:"",t:"কম্বো"},
+ {id:1,n:"Kingfisher Regular Fit জিন্স",c:"জিন্স",p:1250,o:1590,e:"👖",img:"King 1.png",t:"কম্বো"},
+ {id:2,n:"Kingfisher Slim Fit জিন্স",c:"জিন্স",p:1290,o:1650,e:"👖",img:"King 2.png",t:"কম্বো"},
  {id:3,n:"Kingfisher Smart Fit জিন্স",c:"জিন্স",p:1350,o:1700,e:"👖",img:"",t:"কম্বো"},
  {id:4,n:"প্রিমিয়াম কটন টি-শার্ট",c:"টি-শার্ট",p:450,o:600,e:"👕",img:"",t:""},
  {id:5,n:"ড্রপ শোল্ডার টি-শার্ট",c:"টি-শার্ট",p:520,o:690,e:"👕",img:"",t:"নতুন"},
@@ -205,16 +209,87 @@ const P = [
  {id:10,n:"ফ্রেশ পারফিউম ৫০ml",c:"পারফিউম",p:550,o:750,e:"🧴",img:"",t:""},
  {id:11,n:"ওউড পারফিউম ৫০ml",c:"পারফিউম",p:690,o:900,e:"🧴",img:"",t:"বেস্ট সেলার"}
 ];
+// ইংরেজি নাম (ENGLISH ভাষার জন্য). নতুন প্রোডাক্ট যোগ করলে এখানেও id অনুযায়ী ইংরেজি নাম দিন।
+const EN={1:"Kingfisher Regular Fit Jeans",2:"Kingfisher Slim Fit Jeans",3:"Kingfisher Smart Fit Jeans",4:"Premium Cotton T-Shirt",5:"Drop Shoulder T-Shirt",6:"Classic Polo Shirt",7:"Pique Cotton Polo",8:"Sports Cap",9:"Street Style Cap",10:"Fresh Perfume 50ml",11:"Oud Perfume 50ml"};
+const CL={"সব":"All","জিন্স":"Jeans","টি-শার্ট":"T-Shirt","পোলো":"Polo","ক্যাপ":"Cap","পারফিউম":"Perfume"};
+const TG={"কম্বো":"Combo","নতুন":"New","বেস্ট সেলার":"Best Seller"};
 /* ===================================== */
-const $=s=>document.querySelector(s), fmt=n=>"৳"+n.toLocaleString("en-US");
+const $=s=>document.querySelector(s), fmtW=n=>"৳"+n.toLocaleString("en-US"), fmt=n=>lang==="en"?n.toLocaleString("en-US")+" TK":fmtW(n);
 let cat="সব", q="", cart={};
 
+/* ====== ভাষা (বাংলা / English) ====== */
+const T={
+bn:{title:"Yathiq Shop – জিন্স, টি-শার্ট, পোলো, ক্যাপ ও পারফিউম",
+top:"সারা বাংলাদেশে হোম ডেলিভারি · ক্যাশ অন ডেলিভারি · ৩ পিস জিন্স কম্বোতে ডেলিভারি ফ্রি",
+sph:"প্রোডাক্ট খুঁজুন…",call:"কল করুন",cart:"কার্ট",menuAria:"ক্যাটেগরি",
+h1:"প্রতিদিনের স্টাইল, সেরা কোয়ালিটিতে",
+hp:"জিন্স, টি-শার্ট, পোলো, ক্যাপ আর পারফিউম। অর্ডার করুন ঘরে বসে, পণ্য হাতে পেয়ে টাকা দিন।",
+b1:"কেনাকাটা শুরু করুন",b2:"কম্বো অফার",
+t1:"ক্যাশ অন ডেলিভারি",t1d:"পণ্য হাতে পেয়ে পেমেন্ট",
+t2:"সারা দেশে ডেলিভারি",t2d:"ঢাকায় ৭০ ৳, ঢাকার বাইরে ১৩০ ৳",
+t3:"সেরা কোয়ালিটি",t3d:"বাছাই করা কাপড় ও ফিনিশিং",
+t4:"সহজ যোগাযোগ",t4d:"WhatsApp-এ দ্রুত উত্তর",
+cth:"ক্যাটেগরি",sh:"আমাদের কালেকশন",
+ch3:"৩ পিস জিন্স কম্বো অফার",cp:"যেকোনো ৩টি জিন্স কিনলে ডেলিভারি চার্জ ফ্রি। কার্টে নিলেই অটো হিসাব হবে।",cbtn:"জিন্স দেখুন",
+rh:"ক্রেতারা যা বলছেন",
+r1:"ফিটিং আর কাপড় দুটোই ভালো। ডেলিভারিও দ্রুত পেয়েছি।",r1c:"রাকিব, ঢাকা",
+r2:"ছবির সাথে পণ্য মিলে গেছে। ক্যাশ অন ডেলিভারি থাকায় ভরসা পেয়েছি।",r2c:"সুমন, চট্টগ্রাম",
+r3:"পোলো শার্টের সাইজ চার্ট ঠিক ছিল, পরে আবার অর্ডার করব।",r3c:"ফাহিম, সিলেট",
+f1:"মানসম্মত ফ্যাশন, সরাসরি আপনার দরজায়।",f2h:"তথ্য",f2a:"সব প্রোডাক্ট",f2b:"কম্বো অফার",f2c:"রিটার্ন ও এক্সচেঞ্জ পলিসি",f2d:"প্রাইভেসি পলিসি",f3h:"যোগাযোগ",
+copy:"© 2026 Yathiq Shop. সর্বস্বত্ব সংরক্ষিত।",
+fcAria:"কার্ট খুলুন",dh:"আপনার কার্ট",close:"বন্ধ করুন",
+nm:"আপনার নাম",ph:"মোবাইল নম্বর (01XXXXXXXXX)",ad:"পূর্ণ ঠিকানা",
+z70:"ঢাকার ভেতরে (৭০ ৳)",z130:"ঢাকার বাইরে (১৩০ ৳)",
+sb:"সাবটোটাল",dlv:"ডেলিভারি",tot:"মোট",go:"WhatsApp-এ অর্ডার কনফার্ম করুন",
+noProd:"কোনো প্রোডাক্ট পাওয়া যায়নি।",add:"এখনই অর্ডার করুন",dec:"কমান",inc:"বাড়ান",
+empty:"কার্ট খালি। পছন্দের প্রোডাক্ট যোগ করুন।",free:"ফ্রি (৩ জিন্স কম্বো)",
+err:"নাম, সঠিক ১১ ডিজিটের মোবাইল নম্বর আর ঠিকানা দিন।",items:"{n} আইটেম",bnr:"ব্যানার"},
+en:{title:"Yathiq Shop – Jeans, T-Shirts, Polo, Caps & Perfume",
+top:"Home delivery all over Bangladesh · Cash on delivery · Free delivery on 3-piece jeans combo",
+sph:"Search products…",call:"Call us",cart:"Cart",menuAria:"Categories",
+h1:"Everyday style, best quality",
+hp:"Jeans, T-shirts, polo shirts, caps and perfume. Order from home and pay when you receive the product.",
+b1:"Start shopping",b2:"Combo offer",
+t1:"Cash on delivery",t1d:"Pay when you receive",
+t2:"Nationwide delivery",t2d:"৳70 inside Dhaka, ৳130 outside Dhaka",
+t3:"Best quality",t3d:"Selected fabric and finishing",
+t4:"Easy contact",t4d:"Quick replies on WhatsApp",
+cth:"Categories",sh:"Our collection",
+ch3:"3-piece jeans combo offer",cp:"Buy any 3 jeans and get free delivery. It is calculated automatically in your cart.",cbtn:"View jeans",
+rh:"What our customers say",
+r1:"Both the fit and the fabric are good. Delivery was fast too.",r1c:"Rakib, Dhaka",
+r2:"The product matched the photos. Cash on delivery gave me confidence.",r2c:"Sumon, Chattogram",
+r3:"The polo shirt size chart was accurate. I will order again.",r3c:"Fahim, Sylhet",
+f1:"Quality fashion, delivered to your door.",f2h:"Info",f2a:"All products",f2b:"Combo offer",f2c:"Return & exchange policy",f2d:"Privacy policy",f3h:"Contact",
+copy:"© 2026 Yathiq Shop. All rights reserved.",
+fcAria:"Open cart",dh:"Your cart",close:"Close",
+nm:"Your name",ph:"Mobile number (01XXXXXXXXX)",ad:"Full address",
+z70:"Inside Dhaka (৳70)",z130:"Outside Dhaka (৳130)",
+sb:"Subtotal",dlv:"Delivery",tot:"Total",go:"Confirm order on WhatsApp",
+noProd:"No products found.",add:"Order Now",dec:"Decrease",inc:"Increase",
+empty:"Your cart is empty. Add products you like.",free:"Free (3-jeans combo)",
+err:"Please enter your name, a valid 11-digit mobile number and your address.",items:"{n} items",bnr:"Banner"}
+};
+let lang="bn"; try{lang=localStorage.getItem("ys_lang")==="en"?"en":"bn"}catch(e){}
+const t=(k,v)=>{const s=(T[lang][k]??T.bn[k]??k);return v!=null?s.replace("{n}",v):s};
+const cl=c=>lang==="en"?(CL[c]||c):c, tg=x=>lang==="en"?(TG[x]||x):x, pn=x=>lang==="en"?(EN[x.id]||x.n):x.n;
+function applyLang(){
+  document.documentElement.lang=lang; document.title=t("title");
+  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+  document.querySelectorAll("[data-ip]").forEach(e=>e.placeholder=t(e.dataset.ip));
+  document.querySelectorAll("[data-ia]").forEach(e=>e.setAttribute("aria-label",t(e.dataset.ia)));
+  $("#lang").textContent=lang==="en"?"বাংলা":"English";
+  document.querySelectorAll("#dots button").forEach((d,j)=>d.setAttribute("aria-label",t("bnr")+" "+(j+1)));
+  grid();draw();
+}
+$("#lang").onclick=()=>{lang=lang==="en"?"bn":"en";try{localStorage.setItem("ys_lang",lang)}catch(e){}applyLang()};
+
 function grid(){
-  $("#chips").innerHTML=CATS.map(c=>`<button class="chip ${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("");
-  $("#menuw").innerHTML=CATS.map(c=>`<a href="#shop" class="${c===cat?"on":""}" data-cat="${c}">${c}</a>`).join("");
-  $("#cts").innerHTML=CATS.filter(c=>c!=="সব").map(c=>{const e=P.find(p=>p.c===c);return `<a class="ct" href="#shop" data-cat="${c}"><span data-cat="${c}">${e?e.e:""}</span>${c}</a>`}).join("");
-  const L=P.filter(x=>(cat==="সব"||x.c===cat)&&x.n.toLowerCase().includes(q));
-  $("#grid").innerHTML=L.length?L.map(x=>`<article class="card"><div class="ph">${x.t?`<span class="tag">${x.t}</span>`:""}${x.img?`<img src="${x.img}" alt="${x.n}" loading="lazy">`:x.e}</div><div class="info"><span class="cat">${x.c}</span><h3>${x.n}</h3><div class="pr">${fmt(x.p)}<s>${fmt(x.o)}</s></div><button class="add" data-a="${x.id}">কার্টে যোগ করুন</button></div></article>`).join(""):`<p class="empty">কোনো প্রোডাক্ট পাওয়া যায়নি।</p>`;
+  $("#chips").innerHTML=CATS.map(c=>`<button class="chip ${c===cat?"on":""}" data-c="${c}">${cl(c)}</button>`).join("");
+  $("#menuw").innerHTML=CATS.map(c=>`<a href="#shop" class="${c===cat?"on":""}" data-cat="${c}">${cl(c)}</a>`).join("");
+  $("#cts").innerHTML=CATS.filter(c=>c!=="সব").map(c=>{const e=P.find(p=>p.c===c);return `<a class="ct" href="#shop" data-cat="${c}"><span data-cat="${c}">${e?e.e:""}</span>${cl(c)}</a>`}).join("");
+  const L=P.filter(x=>(cat==="সব"||x.c===cat)&&(x.n+" "+(EN[x.id]||"")).toLowerCase().includes(q));
+  $("#grid").innerHTML=L.length?L.map(x=>`<article class="card"><div class="ph">${x.o>x.p?`<span class="off">${Math.round((x.o-x.p)/x.o*100)}%</span>`:""}${x.t?`<span class="tag">${tg(x.t)}</span>`:""}${x.img?`<img src="${encodeURI(x.img)}" alt="${pn(x)}" loading="lazy">`:x.e}</div><div class="info"><h3>${pn(x)}</h3><div class="pr">${fmt(x.p)}<s>${fmt(x.o)}</s></div><button class="add" data-a="${x.id}">${t("add")}</button></div></article>`).join(""):`<p class="empty">${t("noProd")}</p>`;
 }
 function calc(){
   let sub=0,n=0,jeans=0;
@@ -224,10 +299,10 @@ function calc(){
 }
 function draw(){
   const k=calc(); $("#cnt").textContent=k.n;
-  $("#fct").textContent=k.sub.toLocaleString("en-US")+" TK"; $("#fci").textContent=k.n+" items";
-  $("#items").innerHTML=k.n?Object.keys(cart).map(id=>{const x=P.find(p=>p.id==id);return `<div class="it"><span class="e">${x.e}</span><div>${x.n}<br><b>${fmt(x.p*cart[id])}</b></div><div class="qty"><button data-m="${id}" aria-label="কমান">−</button><span>${cart[id]}</span><button data-p="${id}" aria-label="বাড়ান">+</button></div></div>`}).join(""):`<p class="empty">কার্ট খালি। পছন্দের প্রোডাক্ট যোগ করুন।</p>`;
+  $("#fct").textContent=k.sub.toLocaleString("en-US")+(lang==="en"?" TK":" ৳"); $("#fci").textContent=t("items",k.n);
+  $("#items").innerHTML=k.n?Object.keys(cart).map(id=>{const x=P.find(p=>p.id==id);return `<div class="it"><span class="e">${x.e}</span><div>${pn(x)}<br><b>${fmt(x.p*cart[id])}</b></div><div class="qty"><button data-m="${id}" aria-label="${t('dec')}">−</button><span>${cart[id]}</span><button data-p="${id}" aria-label="${t('inc')}">+</button></div></div>`}).join(""):`<p class="empty">${t("empty")}</p>`;
   $("#co").style.display=k.n?"grid":"none";
-  $("#sb").textContent=fmt(k.sub); $("#dl").textContent=k.free?"ফ্রি (৩ জিন্স কম্বো)":fmt(k.dl); $("#tt").textContent=fmt(k.tot);
+  $("#sb").textContent=fmt(k.sub); $("#dl").textContent=k.free?t("free"):fmt(k.dl); $("#tt").textContent=fmt(k.tot);
 }
 const toggle=on=>{$("#dr").classList.toggle("on",on);$("#ov").classList.toggle("on",on)};
 document.addEventListener("click",e=>{
@@ -245,11 +320,11 @@ $("#zn").onchange=draw;
 $("#wa").href="https://wa.me/"+WA;
 $("#go").onclick=()=>{
   const nm=$("#nm").value.trim(),ph=$("#ph").value.trim(),ad=$("#ad").value.trim();
-  if(!nm||!/^01\d{9}$/.test(ph)||!ad){$("#msg").textContent="নাম, সঠিক ১১ ডিজিটের মোবাইল নম্বর আর ঠিকানা দিন।";return}
+  if(!nm||!/^01\d{9}$/.test(ph)||!ad){$("#msg").textContent=t("err");return}
   $("#msg").textContent="";
   const k=calc();
-  const lines=Object.keys(cart).map(id=>{const x=P.find(p=>p.id==id);return `• ${x.n} x${cart[id]} = ${fmt(x.p*cart[id])}`}).join("\n");
-  const txt=`নতুন অর্ডার (Yathiq Shop)\n${lines}\n\nসাবটোটাল: ${fmt(k.sub)}\nডেলিভারি: ${k.free?"ফ্রি":fmt(k.dl)}\nমোট: ${fmt(k.tot)}\n\nনাম: ${nm}\nমোবাইল: ${ph}\nঠিকানা: ${ad}\nপেমেন্ট: ক্যাশ অন ডেলিভারি`;
+  const lines=Object.keys(cart).map(id=>{const x=P.find(p=>p.id==id);return `• ${x.n} x${cart[id]} = ${fmtW(x.p*cart[id])}`}).join("\n");
+  const txt=`নতুন অর্ডার (Yathiq Shop)\n${lines}\n\nসাবটোটাল: ${fmtW(k.sub)}\nডেলিভারি: ${k.free?"ফ্রি":fmtW(k.dl)}\nমোট: ${fmtW(k.tot)}\n\nনাম: ${nm}\nমোবাইল: ${ph}\nঠিকানা: ${ad}\nপেমেন্ট: ক্যাশ অন ডেলিভারি`;
   window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(txt),"_blank");
 };
 (function(){
@@ -262,22 +337,22 @@ $("#go").onclick=()=>{
   }
   function build(){
     const L=imgs.filter(x=>x.ok);
-    dots.innerHTML=L.map((_,j)=>`<button aria-label="ব্যানার ${j+1}" data-i="${j}"></button>`).join("");
+    dots.innerHTML=L.map((_,j)=>`<button aria-label="${t("bnr")} ${j+1}" data-d="${j}"></button>`).join("");
     bn.classList.toggle("has-img",L.length>0);
     show(0); clearInterval(timer);
     if(L.length>1)timer=setInterval(()=>show(cur+1),4500);
   }
   BANNERS.forEach((src,i)=>{
     const el=new Image(), o={el,ok:false};
-    el.alt="Yathiq Shop ব্যানার "+(i+1);
+    el.alt="Yathiq Shop "+t("bnr")+" "+(i+1);
     el.onload=()=>{o.ok=true;build()};
     el.onerror=()=>el.remove();
     el.src=encodeURI(src);
     bn.insertBefore(el,bn.firstChild); imgs.push(o);
   });
-  dots.onclick=e=>{const i=e.target.dataset.i;if(i!=null){show(+i);clearInterval(timer)}};
+  dots.onclick=e=>{const i=e.target.dataset.d;if(i!=null){show(+i);clearInterval(timer)}};
 })();
-grid();draw();
+applyLang();
 </script>
 </body>
 </html>
