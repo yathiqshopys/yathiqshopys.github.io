@@ -1,1 +1,218 @@
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yathiq Shop – জিন্স, টি-শার্ট, পোলো, ক্যাপ ও পারফিউম</title>
+<meta name="description" content="Yathiq Shop: সারা বাংলাদেশে হোম ডেলিভারি ও ক্যাশ অন ডেলিভারি।">
+<style>
+:root{--g:#0c4a24;--g2:#1b7a3e;--g3:#e7f1ea;--sil:#eef1ef;--ink:#13201a;--mut:#5a6a61;--line:#dde5e0}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Segoe UI","Noto Sans Bengali",system-ui,sans-serif;color:var(--ink);background:#fff;line-height:1.5}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
+.w{max-width:1180px;margin:auto;padding:0 16px}
+.top{background:var(--g);color:#fff;font-size:13px;text-align:center;padding:7px 12px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;height:64px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;color:var(--g)}
+.logo svg{width:34px;height:34px}
+.search{flex:1;max-width:460px;margin-left:auto}
+.search input{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:999px;font:inherit;background:var(--sil)}
+.cartbtn{position:relative;background:var(--g);color:#fff;padding:10px 16px;border-radius:999px;font-weight:600}
+.cartbtn b{background:#fff;color:var(--g);border-radius:999px;padding:0 7px;margin-left:6px;font-size:13px}
+.hero{background:var(--g);color:#fff;position:relative;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:20px;padding-top:54px;padding-bottom:54px}
+.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.15;margin-bottom:14px}
+.hero p{color:#cfe3d6;max-width:46ch;margin-bottom:24px}
+.btn{display:inline-block;background:#fff;color:var(--g);padding:13px 26px;border-radius:8px;font-weight:700}
+.btn.alt{background:transparent;color:#fff;border:2px solid #ffffff80;margin-left:8px}
+.mark{justify-self:center;width:min(300px,70%);aspect-ratio:1;background:linear-gradient(135deg,#f4f6f5,#aab4ae);clip-path:polygon(12% 8%,38% 8%,50% 38%,62% 8%,88% 8%,60% 58%,60% 92%,40% 92%,40% 58%)}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px auto}
+.trust div{background:var(--g3);border-radius:10px;padding:14px;font-size:14px}
+.trust b{display:block;color:var(--g)}
+h2{font-size:26px;margin:36px 0 14px;color:var(--g)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{background:var(--sil);padding:9px 18px;border-radius:999px;font-weight:600;color:var(--ink)}
+.chip.on{background:var(--g);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:#fff}
+.ph{aspect-ratio:1;display:grid;place-items:center;font-size:64px;background:linear-gradient(145deg,var(--g3),#cfe0d5);position:relative}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;top:10px;left:10px;background:var(--g);color:#fff;font-size:12px;padding:2px 9px;border-radius:6px;z-index:1}
+.info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.info h3{font-size:15px}
+.cat{font-size:12px;color:var(--mut)}
+.pr{font-size:18px;font-weight:800;color:var(--g)}
+.pr s{font-size:13px;color:var(--mut);font-weight:400;margin-left:6px}
+.add{margin-top:auto;background:var(--g);color:#fff;padding:10px;border-radius:8px;font-weight:600}
+.add:hover{background:var(--g2)}
+.combo{background:var(--sil);border-left:6px solid var(--g);border-radius:10px;padding:22px 24px;margin:34px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.combo h3{font-size:22px;color:var(--g)}
+.rev{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.rev blockquote{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:15px}
+.rev cite{display:block;margin-top:8px;color:var(--mut);font-size:13px;font-style:normal}
+footer{background:var(--g);color:#cfe3d6;margin-top:50px;padding:36px 0 20px;font-size:14px}
+footer .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}
+footer h4{color:#fff;margin-bottom:8px}
+footer a{display:block;padding:2px 0}
+.copy{text-align:center;margin-top:24px;font-size:13px;opacity:.8}
+.ov{position:fixed;inset:0;background:#0008;display:none;z-index:40}
+.ov.on{display:block}
+.dr{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;z-index:50;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.dr.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);font-weight:700}
+.dh button{background:none;font-size:24px}
+.items{flex:1;overflow:auto;padding:10px 16px}
+.it{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.it .e{font-size:30px}
+.it div{flex:1;font-size:14px}
+.qty button{width:28px;height:28px;border-radius:6px;background:var(--sil)}
+.qty span{display:inline-block;min-width:24px;text-align:center}
+.co{padding:14px 16px;border-top:1px solid var(--line);display:grid;gap:8px;background:var(--sil);max-height:60%;overflow:auto}
+.co input,.co select,.co textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit}
+.row{display:flex;justify-content:space-between;font-size:14px}
+.row.t{font-weight:800;font-size:17px;color:var(--g)}
+.go{background:var(--g);color:#fff;padding:13px;border-radius:8px;font-weight:700}
+.msg{color:#b42318;font-size:13px;min-height:16px}
+.empty{padding:40px 10px;text-align:center;color:var(--mut)}
+@media(max-width:760px){.hero .w{grid-template-columns:1fr}.mark{display:none}.trust{grid-template-columns:1fr 1fr}.logo span{display:none}.btn.alt{margin:8px 0 0}}
+@media(prefers-reduced-motion:reduce){.dr{transition:none}}
+</style>
+</head>
+<body>
+<div class="top">সারা বাংলাদেশে হোম ডেলিভারি · ক্যাশ অন ডেলিভারি · ৩ পিস জিন্স কম্বোতে ডেলিভারি ফ্রি</div>
+<header><div class="w nav">
+  <a class="logo" href="#top" aria-label="Yathiq Shop">
+    <svg viewBox="0 0 64 64"><path d="M6 8h9l3 6h38l-5 24H24l-2 6h28" fill="none" stroke="#0c4a24" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="55" r="5" fill="#0c4a24"/><circle cx="44" cy="55" r="5" fill="#0c4a24"/><path d="M24 18h6l5 8 5-8h6l-8 13v7h-6v-7z" fill="#8f9a94"/></svg>
+    <span>Yathiq Shop</span>
+  </a>
+  <div class="search"><input id="q" type="search" placeholder="প্রোডাক্ট খুঁজুন…" aria-label="প্রোডাক্ট খুঁজুন"></div>
+  <button class="cartbtn" id="open">কার্ট<b id="cnt">0</b></button>
+</div></header>
+
+<section class="hero" id="top"><div class="w">
+  <div>
+    <h1>প্রতিদিনের স্টাইল, সেরা কোয়ালিটিতে</h1>
+    <p>জিন্স, টি-শার্ট, পোলো, ক্যাপ আর পারফিউম। অর্ডার করুন ঘরে বসে, পণ্য হাতে পেয়ে টাকা দিন।</p>
+    <a class="btn" href="#shop">কেনাকাটা শুরু করুন</a><a class="btn alt" href="#combo">কম্বো অফার</a>
+  </div>
+  <div class="mark" role="img" aria-label="Yathiq Y চিহ্ন"></div>
+</div></section>
+
+<main class="w">
+  <div class="trust">
+    <div><b>ক্যাশ অন ডেলিভারি</b>পণ্য হাতে পেয়ে পেমেন্ট</div>
+    <div><b>সারা দেশে ডেলিভারি</b>ঢাকায় ৭০ ৳, ঢাকার বাইরে ১৩০ ৳</div>
+    <div><b>সেরা কোয়ালিটি</b>বাছাই করা কাপড় ও ফিনিশিং</div>
+    <div><b>সহজ যোগাযোগ</b>WhatsApp-এ দ্রুত উত্তর</div>
+  </div>
+
+  <h2 id="shop">আমাদের কালেকশন</h2>
+  <div class="chips" id="chips"></div>
+  <div class="grid" id="grid"></div>
+
+  <div class="combo" id="combo">
+    <div><h3>৩ পিস জিন্স কম্বো অফার</h3><p>যেকোনো ৩টি জিন্স কিনলে ডেলিভারি চার্জ ফ্রি। কার্টে নিলেই অটো হিসাব হবে।</p></div>
+    <a class="btn" style="background:var(--g);color:#fff" href="#shop" data-cat="জিন্স">জিন্স দেখুন</a>
+  </div>
+
+  <h2>ক্রেতারা যা বলছেন</h2>
+  <div class="rev">
+    <blockquote>ফিটিং আর কাপড় দুটোই ভালো। ডেলিভারিও দ্রুত পেয়েছি।<cite>রাকিব, ঢাকা</cite></blockquote>
+    <blockquote>ছবির সাথে পণ্য মিলে গেছে। ক্যাশ অন ডেলিভারি থাকায় ভরসা পেয়েছি।<cite>সুমন, চট্টগ্রাম</cite></blockquote>
+    <blockquote>পোলো শার্টের সাইজ চার্ট ঠিক ছিল, পরে আবার অর্ডার করব।<cite>ফাহিম, সিলেট</cite></blockquote>
+  </div>
+</main>
+
+<footer><div class="w">
+  <div><h4>Yathiq Shop</h4>মানসম্মত ফ্যাশন, সরাসরি আপনার দরজায়।</div>
+  <div><h4>তথ্য</h4><a href="#shop">সব প্রোডাক্ট</a><a href="#combo">কম্বো অফার</a><a href="#">রিটার্ন ও এক্সচেঞ্জ পলিসি</a><a href="#">প্রাইভেসি পলিসি</a></div>
+  <div><h4>যোগাযোগ</h4><a id="wa" href="#">WhatsApp: +8801629797938</a><a href="#">Facebook: Yathiq Shop</a></div>
+</div>
+<p class="copy">© 2026 Yathiq Shop. সর্বস্বত্ব সংরক্ষিত।</p></footer>
+
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr" aria-label="কার্ট">
+  <div class="dh">আপনার কার্ট<button id="close" aria-label="বন্ধ করুন">×</button></div>
+  <div class="items" id="items"></div>
+  <div class="co" id="co">
+    <input id="nm" placeholder="আপনার নাম" autocomplete="name">
+    <input id="ph" type="tel" placeholder="মোবাইল নম্বর (01XXXXXXXXX)" autocomplete="tel">
+    <textarea id="ad" rows="2" placeholder="পূর্ণ ঠিকানা"></textarea>
+    <select id="zn"><option value="70">ঢাকার ভেতরে (৭০ ৳)</option><option value="130">ঢাকার বাইরে (১৩০ ৳)</option></select>
+    <div class="row"><span>সাবটোটাল</span><span id="sb">৳0</span></div>
+    <div class="row"><span>ডেলিভারি</span><span id="dl">৳0</span></div>
+    <div class="row t"><span>মোট</span><span id="tt">৳0</span></div>
+    <div class="msg" id="msg" role="alert"></div>
+    <button class="go" id="go">WhatsApp-এ অর্ডার কনফার্ম করুন</button>
+  </div>
+</aside>
+
+<script>
+/* ====== এখানে নিজের তথ্য বদলান ====== */
+const WA = "8801629797938";            // WhatsApp নম্বর (দেশ কোডসহ, + ছাড়া)
+const CATS = ["সব","জিন্স","টি-শার্ট","পোলো","ক্যাপ","পারফিউম"];
+// img: নিজের ছবির লিংক বা ফাইল (যেমন "img/jeans1.jpg"). খালি থাকলে ইমোজি দেখাবে।
+const P = [
+ {id:1,n:"Kingfisher Regular Fit জিন্স",c:"জিন্স",p:1250,o:1590,e:"👖",img:"",t:"কম্বো"},
+ {id:2,n:"Kingfisher Slim Fit জিন্স",c:"জিন্স",p:1290,o:1650,e:"👖",img:"",t:"কম্বো"},
+ {id:3,n:"Kingfisher Smart Fit জিন্স",c:"জিন্স",p:1350,o:1700,e:"👖",img:"",t:"কম্বো"},
+ {id:4,n:"প্রিমিয়াম কটন টি-শার্ট",c:"টি-শার্ট",p:450,o:600,e:"👕",img:"",t:""},
+ {id:5,n:"ড্রপ শোল্ডার টি-শার্ট",c:"টি-শার্ট",p:520,o:690,e:"👕",img:"",t:"নতুন"},
+ {id:6,n:"ক্লাসিক পোলো শার্ট",c:"পোলো",p:650,o:850,e:"👔",img:"",t:""},
+ {id:7,n:"পিকে কটন পোলো",c:"পোলো",p:720,o:950,e:"👔",img:"",t:"বেস্ট সেলার"},
+ {id:8,n:"স্পোর্টস ক্যাপ",c:"ক্যাপ",p:250,o:350,e:"🧢",img:"",t:""},
+ {id:9,n:"স্ট্রিট স্টাইল ক্যাপ",c:"ক্যাপ",p:290,o:390,e:"🧢",img:"",t:"নতুন"},
+ {id:10,n:"ফ্রেশ পারফিউম ৫০ml",c:"পারফিউম",p:550,o:750,e:"🧴",img:"",t:""},
+ {id:11,n:"ওউড পারফিউম ৫০ml",c:"পারফিউম",p:690,o:900,e:"🧴",img:"",t:"বেস্ট সেলার"}
+];
+/* ===================================== */
+const $=s=>document.querySelector(s), fmt=n=>"৳"+n.toLocaleString("en-US");
+let cat="সব", q="", cart={};
+
+function grid(){
+  $("#chips").innerHTML=CATS.map(c=>`<button class="chip ${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("");
+  const L=P.filter(x=>(cat==="সব"||x.c===cat)&&x.n.toLowerCase().includes(q));
+  $("#grid").innerHTML=L.length?L.map(x=>`<article class="card"><div class="ph">${x.t?`<span class="tag">${x.t}</span>`:""}${x.img?`<img src="${x.img}" alt="${x.n}" loading="lazy">`:x.e}</div><div class="info"><span class="cat">${x.c}</span><h3>${x.n}</h3><div class="pr">${fmt(x.p)}<s>${fmt(x.o)}</s></div><button class="add" data-a="${x.id}">কার্টে যোগ করুন</button></div></article>`).join(""):`<p class="empty">কোনো প্রোডাক্ট পাওয়া যায়নি।</p>`;
+}
+function calc(){
+  let sub=0,n=0,jeans=0;
+  for(const id in cart){const x=P.find(p=>p.id==id);sub+=x.p*cart[id];n+=cart[id];if(x.c==="জিন্স")jeans+=cart[id]}
+  const zone=+$("#zn").value, free=jeans>=3, dl=n?(free?0:zone):0;
+  return {sub,n,dl,free,tot:sub+dl};
+}
+function draw(){
+  const k=calc(); $("#cnt").textContent=k.n;
+  $("#items").innerHTML=k.n?Object.keys(cart).map(id=>{const x=P.find(p=>p.id==id);return `<div class="it"><span class="e">${x.e}</span><div>${x.n}<br><b>${fmt(x.p*cart[id])}</b></div><div class="qty"><button data-m="${id}" aria-label="কমান">−</button><span>${cart[id]}</span><button data-p="${id}" aria-label="বাড়ান">+</button></div></div>`}).join(""):`<p class="empty">কার্ট খালি। পছন্দের প্রোডাক্ট যোগ করুন।</p>`;
+  $("#co").style.display=k.n?"grid":"none";
+  $("#sb").textContent=fmt(k.sub); $("#dl").textContent=k.free?"ফ্রি (৩ জিন্স কম্বো)":fmt(k.dl); $("#tt").textContent=fmt(k.tot);
+}
+const toggle=on=>{$("#dr").classList.toggle("on",on);$("#ov").classList.toggle("on",on)};
+document.addEventListener("click",e=>{
+  const t=e.target;
+  if(t.dataset.c){cat=t.dataset.c;grid()}
+  if(t.dataset.cat){cat=t.dataset.cat;grid()}
+  if(t.dataset.a){cart[t.dataset.a]=(cart[t.dataset.a]||0)+1;draw();toggle(true)}
+  if(t.dataset.p){cart[t.dataset.p]++;draw()}
+  if(t.dataset.m){if(--cart[t.dataset.m]<=0)delete cart[t.dataset.m];draw()}
+});
+$("#q").oninput=e=>{q=e.target.value.trim().toLowerCase();grid()};
+$("#open").onclick=()=>toggle(true); $("#close").onclick=$("#ov").onclick=()=>toggle(false);
+$("#zn").onchange=draw;
+$("#wa").href="https://wa.me/"+WA;
+$("#go").onclick=()=>{
+  const nm=$("#nm").value.trim(),ph=$("#ph").value.trim(),ad=$("#ad").value.trim();
+  if(!nm||!/^01\d{9}$/.test(ph)||!ad){$("#msg").textContent="নাম, সঠিক ১১ ডিজিটের মোবাইল নম্বর আর ঠিকানা দিন।";return}
+  $("#msg").textContent="";
+  const k=calc();
+  const lines=Object.keys(cart).map(id=>{const x=P.find(p=>p.id==id);return `• ${x.n} x${cart[id]} = ${fmt(x.p*cart[id])}`}).join("\n");
+  const txt=`নতুন অর্ডার (Yathiq Shop)\n${lines}\n\nসাবটোটাল: ${fmt(k.sub)}\nডেলিভারি: ${k.free?"ফ্রি":fmt(k.dl)}\nমোট: ${fmt(k.tot)}\n\nনাম: ${nm}\nমোবাইল: ${ph}\nঠিকানা: ${ad}\nপেমেন্ট: ক্যাশ অন ডেলিভারি`;
+  window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(txt),"_blank");
+};
+grid();draw();
+</script>
+</body>
+</html>
