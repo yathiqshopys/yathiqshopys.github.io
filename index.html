@@ -49,6 +49,12 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 .ct span{display:block;font-size:46px;line-height:1.2;margin-bottom:6px}
 .ct:hover{border-color:var(--g);background:var(--g3)}
 .ctt{text-align:center}
+.ph img{cursor:zoom-in}
+.lb{position:fixed;inset:0;background:#000d;z-index:60;display:none;align-items:center;justify-content:center;overflow:hidden}
+.lb.on{display:flex}
+.lb img{max-width:92vw;max-height:90vh;object-fit:contain;cursor:zoom-in;transition:transform .2s}
+.lb img.z{transform:scale(2.4);cursor:zoom-out}
+.lbx{position:absolute;top:12px;right:18px;background:none;color:#fff;font-size:40px;line-height:1;z-index:2}
 .fc{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:30;background:#fff;border:1px solid var(--line);border-right:0;box-shadow:0 2px 10px #0002;width:76px;text-align:center;font-size:13px;padding-top:10px}
 .fc i{display:block;font-style:normal;font-size:28px;line-height:1}
 .fc em{display:block;font-style:normal;font-weight:700;margin:2px 0 8px}
@@ -173,6 +179,7 @@ footer a{display:block;padding:2px 0}
 <p class="copy" data-i="copy">© 2026 Yathiq Shop. সর্বস্বত্ব সংরক্ষিত।</p></footer>
 
 <button class="fc" id="fc" aria-label="কার্ট খুলুন" data-ia="fcAria"><i>🛒</i><em id="fct">0 TK</em><b id="fci">0 items</b></button>
+<div class="lb" id="lb" role="dialog" aria-modal="true"><button class="lbx" id="lbx" aria-label="Close">×</button><img id="lbi" alt=""></div>
 <div class="ov" id="ov"></div>
 <aside class="dr" id="dr" aria-label="কার্ট">
   <div class="dh"><span data-i="dh">আপনার কার্ট</span><button id="close" aria-label="বন্ধ করুন" data-ia="close">×</button></div>
@@ -307,6 +314,7 @@ function draw(){
 const toggle=on=>{$("#dr").classList.toggle("on",on);$("#ov").classList.toggle("on",on)};
 document.addEventListener("click",e=>{
   const t=e.target;
+  const im=t.closest&&t.closest(".ph img"); if(im){openLb(im.src,im.alt);return}
   if(t.dataset.c){cat=t.dataset.c;grid()}
   if(t.dataset.cat){cat=t.dataset.cat;grid()}
   if(t.dataset.a){cart[t.dataset.a]=(cart[t.dataset.a]||0)+1;draw();toggle(true)}
@@ -352,6 +360,20 @@ $("#go").onclick=()=>{
   });
   dots.onclick=e=>{const i=e.target.dataset.d;if(i!=null){show(+i);clearInterval(timer)}};
 })();
+/* ছবিতে ক্লিক করলে বড় করে দেখা (জুম) */
+const lb=$("#lb"), lbi=$("#lbi");
+function openLb(src,alt){lbi.src=src;lbi.alt=alt;lbi.classList.remove("z");lbi.style.transformOrigin="50% 50%";lb.classList.add("on")}
+const closeLb=()=>{lb.classList.remove("on");lbi.classList.remove("z")};
+function pan(x,y){
+  const l=(innerWidth-lbi.offsetWidth)/2, tp=(innerHeight-lbi.offsetHeight)/2;
+  const px=Math.min(100,Math.max(0,(x-l)/lbi.offsetWidth*100)), py=Math.min(100,Math.max(0,(y-tp)/lbi.offsetHeight*100));
+  lbi.style.transformOrigin=px+"% "+py+"%";
+}
+lbi.onclick=e=>{e.stopPropagation();if(lbi.classList.contains("z"))lbi.classList.remove("z");else{pan(e.clientX,e.clientY);lbi.classList.add("z")}};
+lbi.onmousemove=e=>{if(lbi.classList.contains("z"))pan(e.clientX,e.clientY)};
+lbi.ontouchmove=e=>{if(lbi.classList.contains("z")&&e.touches[0])pan(e.touches[0].clientX,e.touches[0].clientY)};
+lb.onclick=$("#lbx").onclick=closeLb;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLb()});
 applyLang();
 </script>
 </body>
