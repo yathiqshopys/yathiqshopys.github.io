@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yathiq Shop – জিন্স, টি-শার্ট, পোলো, ক্যাপ ও পারফিউম</title>
+<link rel="icon" href="ys-Photoroom.png">
 <meta name="description" content="Yathiq Shop: সারা বাংলাদেশে হোম ডেলিভারি ও ক্যাশ অন ডেলিভারি।">
 <style>
 :root{--g:#0c4a24;--g2:#1b7a3e;--g3:#e7f1ea;--sil:#eef1ef;--ink:#13201a;--mut:#5a6a61;--line:#dde5e0}
@@ -18,7 +18,7 @@ button{font:inherit;cursor:pointer;border:0}
 header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:14px;height:64px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;color:var(--g)}
-.logo svg{width:34px;height:34px}
+.logo img{height:48px;width:auto;display:block}
 .search{flex:1;max-width:460px;margin-left:auto}
 .search input{width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:999px;font:inherit;background:var(--sil)}
 .cartbtn{position:relative;background:var(--g);color:#fff;padding:10px 16px;border-radius:999px;font-weight:600}
@@ -78,7 +78,7 @@ footer a{display:block;padding:2px 0}
 .go{background:var(--g);color:#fff;padding:13px;border-radius:8px;font-weight:700}
 .msg{color:#b42318;font-size:13px;min-height:16px}
 .empty{padding:40px 10px;text-align:center;color:var(--mut)}
-@media(max-width:760px){.hero .w{grid-template-columns:1fr}.mark{display:none}.trust{grid-template-columns:1fr 1fr}.logo span{display:none}.btn.alt{margin:8px 0 0}}
+@media(max-width:760px){.hero .w{grid-template-columns:1fr}.mark{display:none}.trust{grid-template-columns:1fr 1fr}.btn.alt{margin:8px 0 0}}
 @media(prefers-reduced-motion:reduce){.dr{transition:none}}
 </style>
 </head>
@@ -86,8 +86,7 @@ footer a{display:block;padding:2px 0}
 <div class="top">সারা বাংলাদেশে হোম ডেলিভারি · ক্যাশ অন ডেলিভারি · ৩ পিস জিন্স কম্বোতে ডেলিভারি ফ্রি</div>
 <header><div class="w nav">
   <a class="logo" href="#top" aria-label="Yathiq Shop">
-    <svg viewBox="0 0 64 64"><path d="M6 8h9l3 6h38l-5 24H24l-2 6h28" fill="none" stroke="#0c4a24" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="55" r="5" fill="#0c4a24"/><circle cx="44" cy="55" r="5" fill="#0c4a24"/><path d="M24 18h6l5 8 5-8h6l-8 13v7h-6v-7z" fill="#8f9a94"/></svg>
-    <span>Yathiq Shop</span>
+    <img src="ys-Photoroom.png" alt="Yathiq Shop" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'Yathiq Shop'}))">
   </a>
   <div class="search"><input id="q" type="search" placeholder="প্রোডাক্ট খুঁজুন…" aria-label="প্রোডাক্ট খুঁজুন"></div>
   <button class="cartbtn" id="open">কার্ট<b id="cnt">0</b></button>
