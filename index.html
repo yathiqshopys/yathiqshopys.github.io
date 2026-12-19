@@ -88,9 +88,18 @@ h2{font-size:26px;margin:36px 0 14px;color:var(--g);text-align:center}
 .rev blockquote{border:1px solid var(--line);border-radius:12px;padding:16px;font-size:15px}
 .rev cite{display:block;margin-top:8px;color:var(--mut);font-size:13px;font-style:normal}
 footer{background:var(--g);color:#cfe3d6;margin-top:50px;padding:36px 0 20px;font-size:14px}
-footer .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}
-footer h4{color:#fff;margin-bottom:8px}
-footer a{display:block;padding:2px 0}
+footer .fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:28px}
+footer .flogo{color:#fff;font-weight:800;font-size:26px;margin-bottom:8px}
+.soc{margin-bottom:10px}
+footer .soc a{display:inline-grid;place-items:center;width:42px;height:42px;border:1px solid #fff;color:#fff;font-weight:700;margin:0 8px 8px 0;padding:0}
+footer .soc a:hover{background:#fff;color:var(--g)}
+.pay{display:flex;align-items:center;flex-wrap:wrap;gap:12px;border-top:1px solid #ffffff30;margin-top:26px;padding-top:18px!important;color:#fff}
+.pay b{background:#fff;color:var(--g);padding:8px 16px;border-radius:6px}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;margin:56px 0 10px}
+.feat .ic{width:78px;height:78px;border-radius:50%;background:var(--g3);border:3px solid var(--g);display:grid;place-items:center;margin:0 auto 14px;font-size:34px}
+.feat h3{font-size:22px;margin-bottom:4px}
+footer h4{color:#fff;margin-bottom:12px;font-size:20px}
+footer a{display:block;padding:4px 0}
 .copy{text-align:center;margin-top:24px;font-size:13px;opacity:.8}
 .ov{position:fixed;inset:0;background:#0008;display:none;z-index:40}
 .ov.on{display:block}
@@ -112,7 +121,7 @@ footer a{display:block;padding:2px 0}
 .msg{color:#b42318;font-size:13px;min-height:16px}
 .empty{padding:40px 10px;text-align:center;color:var(--mut)}
 @media(min-width:761px){.cartbtn{display:none}}
-@media(max-width:760px){.bn{grid-template-columns:1fr;padding:32px 22px;aspect-ratio:auto}.bn.has-img{aspect-ratio:16/9;min-height:0;padding:0}.mark{display:none}.trust{grid-template-columns:1fr 1fr}.btn.alt{margin:8px 0 0}.nav{height:auto;flex-wrap:wrap;padding-top:8px;padding-bottom:8px;gap:8px}.logo{flex:1;white-space:nowrap}.logo img{height:40px}.search{order:5;flex:0 0 100%;max-width:none;margin:0}.search input{height:44px}.call{display:none}.lang{padding:7px 10px;font-size:13px}.menu .w{gap:22px;height:50px}.fc{display:none}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card{padding:6px}.info h3{font-size:14px}.pr,.pr s{font-size:15px}.pr s{margin-left:6px}}
+@media(max-width:760px){.bn{grid-template-columns:1fr;padding:32px 22px;aspect-ratio:auto}.bn.has-img{aspect-ratio:16/9;min-height:0;padding:0}.mark{display:none}.trust{grid-template-columns:1fr 1fr}.btn.alt{margin:8px 0 0}.nav{height:auto;flex-wrap:wrap;padding-top:8px;padding-bottom:8px;gap:8px}.logo{flex:1;white-space:nowrap}.logo img{height:40px}.search{order:5;flex:0 0 100%;max-width:none;margin:0}.search input{height:44px}.call{display:none}.lang{padding:7px 10px;font-size:13px}.menu .w{gap:22px;height:50px}.fc{display:none}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card{padding:6px}.info h3{font-size:14px}.pr,.pr s{font-size:15px}.pr s{margin-left:6px}footer .fg{grid-template-columns:1fr 1fr}.feat{grid-template-columns:1fr 1fr}.feat h3{font-size:17px}.feat .ic{width:64px;height:64px;font-size:28px}}
 @media(prefers-reduced-motion:reduce){.dr{transition:none}}
 </style>
 </head>
@@ -169,13 +178,22 @@ footer a{display:block;padding:2px 0}
     <blockquote><span data-i="r2">ছবির সাথে পণ্য মিলে গেছে। ক্যাশ অন ডেলিভারি থাকায় ভরসা পেয়েছি।</span><cite data-i="r2c">সুমন, চট্টগ্রাম</cite></blockquote>
     <blockquote><span data-i="r3">পোলো শার্টের সাইজ চার্ট ঠিক ছিল, পরে আবার অর্ডার করব।</span><cite data-i="r3c">ফাহিম, সিলেট</cite></blockquote>
   </div>
+  <div class="feat">
+    <div><div class="ic">👍</div><h3 data-i="ft1">সেরা মানের পণ্য</h3><p data-i="ft1d">কম দামে টপ কোয়ালিটির পণ্য</p></div>
+    <div><div class="ic">🎧</div><h3 data-i="ft2">লাইভ চ্যাট সাপোর্ট</h3><p data-i="ft2d">যেকোনো প্রয়োজনে WhatsApp-এ মেসেজ দিন</p></div>
+    <div><div class="ic">🚚</div><h3 data-i="ft3">দ্রুত ডেলিভারি</h3><p data-i="ft3d">সারা দেশে দ্রুত ও নির্ভরযোগ্য ডেলিভারি</p></div>
+    <div><div class="ic">💳</div><h3 data-i="ft4">নিরাপদ পেমেন্ট</h3><p data-i="ft4d">পণ্য হাতে পেয়ে টাকা দিন</p></div>
+  </div>
 </main>
 
-<footer><div class="w">
-  <div><h4>Yathiq Shop</h4><span data-i="f1">মানসম্মত ফ্যাশন, সরাসরি আপনার দরজায়।</span></div>
-  <div><h4 data-i="f2h">তথ্য</h4><a href="#shop" data-i="f2a">সব প্রোডাক্ট</a><a href="#combo" data-i="f2b">কম্বো অফার</a><a href="#" data-i="f2c">রিটার্ন ও এক্সচেঞ্জ পলিসি</a><a href="#" data-i="f2d">প্রাইভেসি পলিসি</a></div>
-  <div><h4 data-i="f3h">যোগাযোগ</h4><a id="wa" href="#">WhatsApp: +8801629797938</a><a href="#">Facebook: Yathiq Shop</a></div>
+<footer>
+<div class="w fg">
+  <div><div class="flogo">Yathiq Shop</div><span data-i="f1">মানসম্মত ফ্যাশন, সরাসরি আপনার দরজায়।</span></div>
+  <div><h4 data-i="fq">দ্রুত লিংক</h4><a href="#shop" data-i="f2a">সব প্রোডাক্ট</a><a href="#combo" data-i="f2b">কম্বো অফার</a><a id="wa2" href="#" data-i="fcon">যোগাযোগ করুন</a></div>
+  <div><h4 data-i="f2h">তথ্য</h4><a href="#" data-i="fdel">ডেলিভারি পলিসি</a><a href="#" data-i="f2c">রিটার্ন ও এক্সচেঞ্জ পলিসি</a><a href="#" data-i="f2d">প্রাইভেসি পলিসি</a></div>
+  <div><h4 data-i="ffol">ফলো করুন</h4><div class="soc" id="soc"></div><a id="wa" href="#">WhatsApp: +8801629797938</a></div>
 </div>
+<div class="w pay"><span data-i="paym">পেমেন্ট পদ্ধতি</span><b data-i="cod">ক্যাশ অন ডেলিভারি</b></div>
 <p class="copy" data-i="copy">© 2026 Yathiq Shop. সর্বস্বত্ব সংরক্ষিত।</p></footer>
 
 <button class="fc" id="fc" aria-label="কার্ট খুলুন" data-ia="fcAria"><i>🛒</i><em id="fct">0 TK</em><b id="fci">0 items</b></button>
@@ -200,6 +218,7 @@ footer a{display:block;padding:2px 0}
 <script>
 /* ====== এখানে নিজের তথ্য বদলান ====== */
 const WA = "8801629797938";            // WhatsApp নম্বর (দেশ কোডসহ, + ছাড়া)
+const FB="", YT="", TT="";   // নিজের Facebook / YouTube / TikTok পেজের লিংক বসান (খালি থাকলে আইকন দেখাবে না)
 const BANNERS = ["Banner 1.png","Banner 2.png"];   // ব্যানার ছবি (GitHub-এ যে নামে আপলোড করেছেন)
 const CATS = ["সব","জিন্স","টি-শার্ট","পোলো","ক্যাপ","পারফিউম"];
 // img: নিজের ছবির লিংক বা ফাইল (যেমন "img/jeans1.jpg"). খালি থাকলে ইমোজি দেখাবে।
@@ -250,7 +269,7 @@ z70:"ঢাকার ভেতরে (৭০ ৳)",z130:"ঢাকার বা�
 sb:"সাবটোটাল",dlv:"ডেলিভারি",tot:"মোট",go:"WhatsApp-এ অর্ডার কনফার্ম করুন",
 noProd:"কোনো প্রোডাক্ট পাওয়া যায়নি।",add:"এখনই অর্ডার করুন",dec:"কমান",inc:"বাড়ান",
 empty:"কার্ট খালি। পছন্দের প্রোডাক্ট যোগ করুন।",free:"ফ্রি (৩ জিন্স কম্বো)",
-err:"নাম, সঠিক ১১ ডিজিটের মোবাইল নম্বর আর ঠিকানা দিন।",items:"{n} আইটেম",bnr:"ব্যানার"},
+err:"নাম, সঠিক ১১ ডিজিটের মোবাইল নম্বর আর ঠিকানা দিন।",items:"{n} আইটেম",bnr:"ব্যানার",ft1:"সেরা মানের পণ্য",ft1d:"কম দামে টপ কোয়ালিটির পণ্য",ft2:"লাইভ চ্যাট সাপোর্ট",ft2d:"যেকোনো প্রয়োজনে WhatsApp-এ মেসেজ দিন",ft3:"দ্রুত ডেলিভারি",ft3d:"সারা দেশে দ্রুত ও নির্ভরযোগ্য ডেলিভারি",ft4:"নিরাপদ পেমেন্ট",ft4d:"পণ্য হাতে পেয়ে টাকা দিন",fq:"দ্রুত লিংক",fcon:"যোগাযোগ করুন",fdel:"ডেলিভারি পলিসি",ffol:"ফলো করুন",paym:"পেমেন্ট পদ্ধতি",cod:"ক্যাশ অন ডেলিভারি"},
 en:{title:"Yathiq Shop – Jeans, T-Shirts, Polo, Caps & Perfume",
 top:"Home delivery all over Bangladesh · Cash on delivery · Free delivery on 3-piece jeans combo",
 sph:"Search products…",call:"Call us",cart:"Cart",menuAria:"Categories",
@@ -275,7 +294,7 @@ z70:"Inside Dhaka (৳70)",z130:"Outside Dhaka (৳130)",
 sb:"Subtotal",dlv:"Delivery",tot:"Total",go:"Confirm order on WhatsApp",
 noProd:"No products found.",add:"Order Now",dec:"Decrease",inc:"Increase",
 empty:"Your cart is empty. Add products you like.",free:"Free (3-jeans combo)",
-err:"Please enter your name, a valid 11-digit mobile number and your address.",items:"{n} items",bnr:"Banner"}
+err:"Please enter your name, a valid 11-digit mobile number and your address.",items:"{n} items",bnr:"Banner",ft1:"High-quality Goods",ft1d:"Enjoy top quality items for less",ft2:"Live chat support",ft2d:"Message us on WhatsApp whenever you need help",ft3:"Express Shipping",ft3d:"Fast & reliable delivery options",ft4:"Safe Payment",ft4d:"Pay only after you receive your order",fq:"Quick Links",fcon:"Contact Us",fdel:"Delivery Policy",ffol:"Follow Us",paym:"Payment method",cod:"Cash on Delivery"}
 };
 let lang="bn"; try{lang=localStorage.getItem("ys_lang")==="en"?"en":"bn"}catch(e){}
 const t=(k,v)=>{const s=(T[lang][k]??T.bn[k]??k);return v!=null?s.replace("{n}",v):s};
@@ -325,7 +344,8 @@ $("#q").oninput=e=>{q=e.target.value.trim().toLowerCase();grid()};
 $("#open").onclick=$("#fc").onclick=()=>toggle(true);
 $("#callb").href="tel:+"+WA; $("#close").onclick=$("#ov").onclick=()=>toggle(false);
 $("#zn").onchange=draw;
-$("#wa").href="https://wa.me/"+WA;
+$("#wa").href=$("#wa2").href="https://wa.me/"+WA;
+$("#soc").innerHTML=[["f","Facebook",FB],["▶","YouTube",YT],["♪","TikTok",TT],["WA","WhatsApp","https://wa.me/"+WA]].filter(x=>x[2]).map(x=>`<a href="${x[2]}" target="_blank" rel="noopener" aria-label="${x[1]}">${x[0]}</a>`).join("");
 $("#go").onclick=()=>{
   const nm=$("#nm").value.trim(),ph=$("#ph").value.trim(),ad=$("#ad").value.trim();
   if(!nm||!/^01\d{9}$/.test(ph)||!ad){$("#msg").textContent=t("err");return}
