@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Yathiq Shop – ড্যাশবোর্ড</title>
+<link rel="icon" href="ys-Photoroom.png">
+<style>
+:root{--g:#0c4a24;--g2:#1b7a3e;--g3:#e7f1ea;--sil:#eef1ef;--ink:#13201a;--mut:#5a6a61;--line:#dde5e0;--red:#b42318;--amb:#b45309}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Segoe UI","Noto Sans Bengali",system-ui,sans-serif;color:var(--ink);background:var(--sil);line-height:1.5}
+button{font:inherit;cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
+header{background:var(--g);color:#fff;position:sticky;top:0;z-index:10}
+.bar{max-width:1100px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar img{height:40px;background:#fff;border-radius:8px;padding:3px}
+.bar h1{font-size:18px;flex:1}
+.bar a{color:#cfe3d6;font-size:14px}
+nav{max-width:1100px;margin:auto;display:flex;gap:4px;padding:0 16px}
+nav button{background:none;color:#cfe3d6;padding:10px 16px;border-bottom:3px solid transparent;font-weight:600}
+nav button.on{color:#fff;border-color:#fff}
+main{max-width:1100px;margin:18px auto;padding:0 16px}
+section{display:none}section.on{display:block}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+.box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat small{color:var(--mut)}
+.stat b{display:block;font-size:26px;color:var(--g)}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
+h2{font-size:17px;margin-bottom:10px;color:var(--g)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600}
+input,select,textarea{font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:8px;width:100%;background:#fff}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-bottom:8px}
+.btn{background:var(--g);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600}
+.btn.s{background:var(--sil);color:var(--ink);border:1px solid var(--line)}
+.x{background:none;color:var(--red);font-weight:700}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600}
+.l{margin:8px 0;font-size:14px}
+.l div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed var(--line)}
+.muted{color:var(--mut);font-size:13px}
+pre{background:#10261a;color:#d8efe0;padding:12px;border-radius:8px;overflow:auto;font-size:12px;max-height:240px;margin-top:8px}
+.top5 li{display:flex;justify-content:space-between;list-style:none;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar"><img src="ys-Photoroom.png" alt="Yathiq Shop"><h1>ড্যাশবোর্ড</h1><a href="index.html">সাইট দেখুন</a></div>
+  <nav id="nav"><button class="on" data-t="ov">ওভারভিউ</button><button data-t="od">অর্ডার</button><button data-t="pd">প্রোডাক্ট</button></nav>
+</header>
+<main>
+
+<section id="ov" class="on">
+  <div class="stats" id="stats"></div>
+  <div class="two">
+    <div class="box"><h2>শেষ ৭ দিনের বিক্রি</h2><div id="chart"></div></div>
+    <div class="box"><h2>বেস্ট সেলিং প্রোডাক্ট</h2><ul class="top5" id="top"></ul></div>
+  </div>
+</section>
+
+<section id="od">
+  <div class="box" style="margin-bottom:12px">
+    <h2>নতুন অর্ডার যোগ করুন</h2>
+    <p class="muted" style="margin-bottom:8px">WhatsApp বা Messenger-এ আসা অর্ডার এখানে লিখে রাখুন।</p>
+    <div class="f"><input id="on" placeholder="ক্রেতার নাম"><input id="op" placeholder="মোবাইল নম্বর"><input id="oa" placeholder="ঠিকানা"></div>
+    <div class="f">
+      <select id="osel"></select><input id="oq" type="number" min="1" value="1" aria-label="পরিমাণ">
+      <button class="btn s" id="oadd">আইটেম যোগ</button>
+      <select id="oz"><option value="70">ঢাকার ভেতরে (৭০ ৳)</option><option value="130">ঢাকার বাইরে (১৩০ ৳)</option></select>
+    </div>
+    <div class="l" id="dr"></div>
+    <button class="btn" id="osave">অর্ডার সেভ করুন</button> <span class="muted" id="omsg"></span>
+  </div>
+  <div class="box"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h2 style="margin:0">সব অর্ডার</h2><button class="btn s" id="csv">CSV ডাউনলোড</button></div>
+    <div class="tw"><table><thead><tr><th>তারিখ</th><th>ক্রেতা</th><th>আইটেম</th><th>মোট</th><th>স্ট্যাটাস</th><th></th></tr></thead><tbody id="orows"></tbody></table></div></div>
+</section>
+
+<section id="pd">
+  <div class="box" style="margin-bottom:12px">
+    <h2 id="pt">প্রোডাক্ট যোগ করুন</h2>
+    <div class="f"><input id="pn" placeholder="প্রোডাক্টের নাম"><select id="pc"></select><input id="pp" type="number" placeholder="বিক্রয় মূল্য"><input id="po" type="number" placeholder="আগের দাম"></div>
+    <div class="f"><input id="pe" placeholder="ইমোজি (যেমন 👖)"><input id="pi" placeholder="ছবির পাথ (যেমন img/j1.jpg)"><input id="ptg" placeholder="ট্যাগ (নতুন / বেস্ট সেলার)"></div>
+    <button class="btn" id="psave">সেভ করুন</button> <button class="btn s" id="pcancel" style="display:none">বাতিল</button>
+  </div>
+  <div class="box" style="margin-bottom:12px"><div class="tw"><table><thead><tr><th>নাম</th><th>ক্যাটেগরি</th><th>দাম</th><th></th></tr></thead><tbody id="prows"></tbody></table></div></div>
+  <div class="box"><h2>সাইটে আপডেট করুন</h2>
+    <p class="muted">নিচের কোড কপি করে <b>index.html</b>-এর <code>const P = [ ... ];</code> অংশের জায়গায় বসান, তারপর GitHub-এ সেভ করুন।</p>
+    <button class="btn" id="cp" style="margin-top:8px">কোড কপি করুন</button> <span class="muted" id="cpm"></span>
+    <pre id="code"></pre></div>
+</section>
+</main>
+
+<script>
+const CATS=["জিন্স","টি-শার্ট","পোলো","ক্যাপ","পারফিউম"];
+const DEF=[
+ {id:1,n:"Kingfisher Regular Fit জিন্স",c:"জিন্স",p:1250,o:1590,e:"👖",img:"",t:"কম্বো"},
+ {id:2,n:"Kingfisher Slim Fit জিন্স",c:"জিন্স",p:1290,o:1650,e:"👖",img:"",t:"কম্বো"},
+ {id:3,n:"Kingfisher Smart Fit জিন্স",c:"জিন্স",p:1350,o:1700,e:"👖",img:"",t:"কম্বো"},
+ {id:4,n:"প্রিমিয়াম কটন টি-শার্ট",c:"টি-শার্ট",p:450,o:600,e:"👕",img:"",t:""},
+ {id:5,n:"ড্রপ শোল্ডার টি-শার্ট",c:"টি-শার্ট",p:520,o:690,e:"👕",img:"",t:"নতুন"},
+ {id:6,n:"ক্লাসিক পোলো শার্ট",c:"পোলো",p:650,o:850,e:"👔",img:"",t:""},
+ {id:7,n:"পিকে কটন পোলো",c:"পোলো",p:720,o:950,e:"👔",img:"",t:"বেস্ট সেলার"},
+ {id:8,n:"স্পোর্টস ক্যাপ",c:"ক্যাপ",p:250,o:350,e:"🧢",img:"",t:""},
+ {id:9,n:"স্ট্রিট স্টাইল ক্যাপ",c:"ক্যাপ",p:290,o:390,e:"🧢",img:"",t:"নতুন"},
+ {id:10,n:"ফ্রেশ পারফিউম ৫০ml",c:"পারফিউম",p:550,o:750,e:"🧴",img:"",t:""},
+ {id:11,n:"ওউড পারফিউম ৫০ml",c:"পারফিউম",p:690,o:900,e:"🧴",img:"",t:"বেস্ট সেলার"}];
+const STS=["পেন্ডিং","কনফার্ম","ডেলিভারড","বাতিল"], COL={"পেন্ডিং":"#b45309","কনফার্ম":"#1d4ed8","ডেলিভারড":"#1b7a3e","বাতিল":"#b42318"};
+const $=s=>document.querySelector(s), fmt=n=>"৳"+Number(n).toLocaleString("en-US");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const dk=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+let PR=ld("ys_p",DEF), OR=ld("ys_o",[]), draft=[], edit=null;
+
+function overview(){
+  const ok=OR.filter(o=>o.s!=="বাতিল");
+  const st=[["মোট অর্ডার",OR.length],["পেন্ডিং",OR.filter(o=>o.s==="পেন্ডিং").length],["ডেলিভারড",OR.filter(o=>o.s==="ডেলিভারড").length],["মোট বিক্রি (বাতিল বাদে)",fmt(ok.reduce((a,o)=>a+o.tot,0))]];
+  $("#stats").innerHTML=st.map(x=>`<div class="box stat"><small>${x[0]}</small><b>${x[1]}</b></div>`).join("");
+  const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d)}
+  const v=days.map(d=>ok.filter(o=>o.d===dk(d)).reduce((a,o)=>a+o.tot,0)), mx=Math.max(...v,1);
+  $("#chart").innerHTML=`<svg viewBox="0 0 350 160" width="100%" role="img" aria-label="শেষ ৭ দিনের বিক্রির চার্ট">`+v.map((x,i)=>{const h=Math.round(x/mx*100);return `<rect x="${14+i*48}" y="${115-h}" width="32" height="${h}" rx="4" fill="#1b7a3e"/><text x="${30+i*48}" y="${110-h}" font-size="10" text-anchor="middle" fill="#13201a">${x?x:""}</text><text x="${30+i*48}" y="135" font-size="11" text-anchor="middle" fill="#5a6a61">${days[i].getDate()}/${days[i].getMonth()+1}</text>`}).join("")+`</svg>`;
+  const m={};ok.forEach(o=>o.it.forEach(i=>m[i.n]=(m[i.n]||0)+i.q));
+  const t=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  $("#top").innerHTML=t.length?t.map(x=>`<li><span>${esc(x[0])}</span><b>${x[1]} পিস</b></li>`).join(""):`<li class="muted">এখনো কোনো অর্ডার নেই।</li>`;
+}
+function draftView(){
+  const sub=draft.reduce((a,i)=>a+i.p*i.q,0), jn=draft.filter(i=>i.c==="জিন্স").reduce((a,i)=>a+i.q,0);
+  const dl=draft.length?(jn>=3?0:+$("#oz").value):0;
+  $("#dr").innerHTML=draft.map((i,k)=>`<div><span>${esc(i.n)} x${i.q}</span><span>${fmt(i.p*i.q)} <button class="x" data-dx="${k}" aria-label="সরান">×</button></span></div>`).join("")+(draft.length?`<div><span>ডেলিভারি${jn>=3?" (৩ জিন্স কম্বো ফ্রি)":""}</span><span>${fmt(dl)}</span></div><div><b>মোট</b><b>${fmt(sub+dl)}</b></div>`:`<span class="muted">কোনো আইটেম যোগ করা হয়নি।</span>`);
+  return {sub,dl,tot:sub+dl};
+}
+function orders(){
+  $("#orows").innerHTML=OR.length?OR.slice().reverse().map(o=>`<tr><td>${o.d}</td><td>${esc(o.n)}<br><span class="muted">${esc(o.ph)} · ${esc(o.a)}</span></td><td>${o.it.map(i=>esc(i.n)+" x"+i.q).join("<br>")}</td><td>${fmt(o.tot)}</td><td><select data-s="${o.id}" style="color:${COL[o.s]};font-weight:600">${STS.map(s=>`<option ${s===o.s?"selected":""}>${s}</option>`).join("")}</select></td><td><button class="x" data-od="${o.id}" aria-label="মুছুন">মুছুন</button></td></tr>`).join(""):`<tr><td colspan="6" class="muted">এখনো কোনো অর্ডার নেই। উপরে থেকে প্রথম অর্ডার যোগ করুন।</td></tr>`;
+}
+function prods(){
+  $("#osel").innerHTML=PR.map(p=>`<option value="${p.id}">${esc(p.n)} (${fmt(p.p)})</option>`).join("");
+  $("#pc").innerHTML=CATS.map(c=>`<option>${c}</option>`).join("");
+  $("#prows").innerHTML=PR.map(p=>`<tr><td>${p.e} ${esc(p.n)}</td><td>${p.c}</td><td>${fmt(p.p)} <s class="muted">${fmt(p.o)}</s></td><td><button class="x" style="color:var(--g2)" data-pe="${p.id}">এডিট</button> <button class="x" data-pd="${p.id}">মুছুন</button></td></tr>`).join("");
+  $("#code").textContent="const P = [\n"+PR.map(x=>" "+JSON.stringify(x)).join(",\n")+"\n];";
+}
+function all(){overview();orders();prods();draftView()}
+function resetP(){edit=null;["pn","pp","po","pe","pi","ptg"].forEach(i=>$("#"+i).value="");$("#pt").textContent="প্রোডাক্ট যোগ করুন";$("#pcancel").style.display="none"}
+
+document.addEventListener("click",e=>{
+  const t=e.target,d=t.dataset;
+  if(d.t){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===d.t));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b===t))}
+  if(d.dx){draft.splice(+d.dx,1);draftView()}
+  if(d.od&&confirm("এই অর্ডার মুছে ফেলবেন?")){OR=OR.filter(o=>o.id!=d.od);sv("ys_o",OR);all()}
+  if(d.pd&&confirm("এই প্রোডাক্ট মুছে ফেলবেন?")){PR=PR.filter(p=>p.id!=d.pd);sv("ys_p",PR);prods()}
+  if(d.pe){const p=PR.find(x=>x.id==d.pe);edit=p.id;$("#pn").value=p.n;$("#pc").value=p.c;$("#pp").value=p.p;$("#po").value=p.o;$("#pe").value=p.e;$("#pi").value=p.img;$("#ptg").value=p.t;$("#pt").textContent="প্রোডাক্ট এডিট করুন";$("#pcancel").style.display="";scrollTo(0,0)}
+});
+document.addEventListener("change",e=>{
+  if(e.target.dataset.s){OR.find(o=>o.id==e.target.dataset.s).s=e.target.value;sv("ys_o",OR);all()}
+  if(e.target.id==="oz")draftView();
+});
+$("#oadd").onclick=()=>{const p=PR.find(x=>x.id==$("#osel").value),q=Math.max(1,+$("#oq").value||1);if(!p)return;const x=draft.find(i=>i.id===p.id);x?x.q+=q:draft.push({id:p.id,n:p.n,c:p.c,p:p.p,q});draftView()};
+$("#osave").onclick=()=>{
+  const n=$("#on").value.trim(),ph=$("#op").value.trim(),a=$("#oa").value.trim();
+  if(!n||!ph||!draft.length){$("#omsg").textContent="নাম, মোবাইল আর অন্তত একটি আইটেম দিন।";return}
+  const k=draftView();
+  OR.push({id:Date.now(),d:dk(new Date()),n,ph,a,it:draft.map(i=>({n:i.n,q:i.q,p:i.p})),tot:k.tot,s:"পেন্ডিং"});
+  sv("ys_o",OR);draft=[];["on","op","oa"].forEach(i=>$("#"+i).value="");$("#omsg").textContent="অর্ডার সেভ হয়েছে।";all();
+};
+$("#psave").onclick=()=>{
+  const n=$("#pn").value.trim(),p=+$("#pp").value;if(!n||!p)return;
+  const o={n,c:$("#pc").value,p,o:+$("#po").value||p,e:$("#pe").value||"🛍️",img:$("#pi").value.trim(),t:$("#ptg").value.trim()};
+  if(edit)Object.assign(PR.find(x=>x.id===edit),o);else PR.push({id:Math.max(0,...PR.map(x=>x.id))+1,...o});
+  sv("ys_p",PR);resetP();prods();
+};
+$("#pcancel").onclick=resetP;
+$("#cp").onclick=()=>{navigator.clipboard.writeText($("#code").textContent).then(()=>$("#cpm").textContent="কপি হয়েছে।",()=>$("#cpm").textContent="কপি হয়নি, নিচের কোড হাতে সিলেক্ট করে কপি করুন।")};
+$("#csv").onclick=()=>{
+  const r=[["তারিখ","নাম","মোবাইল","ঠিকানা","আইটেম","মোট","স্ট্যাটাস"],...OR.map(o=>[o.d,o.n,o.ph,o.a,o.it.map(i=>i.n+" x"+i.q).join("; "),o.tot,o.s])];
+  const c="\ufeff"+r.map(x=>x.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([c],{type:"text/csv"}));a.download="orders.csv";a.click();
+};
+all();
+</script>
+</body>
+</html>
