@@ -55,6 +55,21 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 .lb img{max-width:92vw;max-height:90vh;object-fit:contain;cursor:zoom-in;transition:transform .2s}
 .lb img.z{transform:scale(2.4);cursor:zoom-out}
 .lbx{position:absolute;top:12px;right:18px;background:none;color:#fff;font-size:40px;line-height:1;z-index:2}
+.pays{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.pl{background:#fff;border-radius:8px;height:56px;min-width:84px;padding:6px 12px;display:grid;place-items:center;color:var(--g);font-weight:700;font-size:13px;text-align:center}
+.pl img{max-height:44px;max-width:84px;object-fit:contain}
+.bar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:22px;padding-top:16px!important;border-top:1px solid #ffffff30;font-size:13px}
+footer .bar a{display:inline;padding:0;color:#fff;font-weight:700}
+footer .bar a[href]:hover{text-decoration:underline}
+.chat{position:fixed;right:18px;bottom:18px;z-index:35;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.chbtn{width:58px;height:58px;border-radius:50%;background:var(--g);color:#fff;font-size:26px;box-shadow:0 4px 14px #0004}
+.chp{display:none;width:min(320px,calc(100vw - 36px));background:#fff;border-radius:12px;box-shadow:0 8px 28px #0003;overflow:hidden}
+.chat.on .chp{display:block}
+.chh{display:flex;justify-content:space-between;align-items:center;background:var(--g);color:#fff;padding:12px 14px}
+.chh button{background:none;color:#fff;font-size:24px;line-height:1}
+.chbd{padding:14px;display:grid;gap:10px}
+.bub{background:var(--sil);border-radius:10px;padding:10px 12px;font-size:14px}
+.chbd textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;resize:none}
 .fc{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:30;background:#fff;border:1px solid var(--line);border-right:0;box-shadow:0 2px 10px #0002;width:76px;text-align:center;font-size:13px;padding-top:10px}
 .fc i{display:block;font-style:normal;font-size:28px;line-height:1}
 .fc em{display:block;font-style:normal;font-weight:700;margin:2px 0 8px}
@@ -194,8 +209,17 @@ footer a{display:block;padding:4px 0}
   <div><h4 data-i="ffol">ফলো করুন</h4><div class="soc" id="soc"></div><a id="wa" href="#">WhatsApp: +8801629797938</a></div>
 </div>
 <div class="w pay"><span data-i="paym">পেমেন্ট পদ্ধতি</span><b data-i="cod">ক্যাশ অন ডেলিভারি</b></div>
-<p class="copy" data-i="copy">© 2026 Yathiq Shop. সর্বস্বত্ব সংরক্ষিত।</p></footer>
+<div class="w pays" id="pays"></div>
+<div class="w bar"><span data-i="copy">© 2026 Yathiq Shop. সর্বস্বত্ব সংরক্ষিত।</span><span><span data-i="dev">ডিজাইন ও ডেভেলপ করেছেন</span> <a id="devl">Md. Liton Shikder</a></span></div>
+</footer>
 
+<div class="chat" id="chat">
+  <div class="chp" role="dialog" aria-label="Live chat">
+    <div class="chh"><b data-i="chT">লাইভ চ্যাট</b><button id="chx" data-ia="close" aria-label="বন্ধ করুন">×</button></div>
+    <div class="chbd"><p class="bub" data-i="chG">আসসালামু আলাইকুম! আপনাকে কীভাবে সাহায্য করতে পারি?</p><textarea id="chm" rows="3" data-ip="chP" placeholder="আপনার মেসেজ লিখুন…"></textarea><button class="go" id="chs" data-i="chS">WhatsApp-এ পাঠান</button></div>
+  </div>
+  <button class="chbtn" id="chb" data-ia="chA" aria-label="চ্যাট খুলুন">💬</button>
+</div>
 <button class="fc" id="fc" aria-label="কার্ট খুলুন" data-ia="fcAria"><i>🛒</i><em id="fct">0 TK</em><b id="fci">0 items</b></button>
 <div class="lb" id="lb" role="dialog" aria-modal="true"><button class="lbx" id="lbx" aria-label="Close">×</button><img id="lbi" alt=""></div>
 <div class="ov" id="ov"></div>
@@ -219,6 +243,9 @@ footer a{display:block;padding:4px 0}
 /* ====== এখানে নিজের তথ্য বদলান ====== */
 const WA = "8801629797938";            // WhatsApp নম্বর (দেশ কোডসহ, + ছাড়া)
 const FB="", YT="", TT="";   // নিজের Facebook / YouTube / TikTok পেজের লিংক বসান (খালি থাকলে আইকন দেখাবে না)
+const DEV_FB="";   // ডেভেলপারের Facebook প্রোফাইল লিংক (যেমন "https://www.facebook.com/...") — বসালে নামে ক্লিক করলে সেখানে যাবে
+// পেমেন্ট/ব্যাংক লোগো: ছবি pay/ ফোল্ডারে রাখুন (যেমন pay/bkash.png). ছবি না থাকলে নাম লেখা দেখাবে।
+const PAYS=[["Visa","visa"],["Mastercard","mastercard"],["American Express","amex"],["bKash","bkash"],["Nagad","nagad"],["Rocket","rocket"],["Upay","upay"],["DBBL Nexus","dbbl"],["BRAC Bank","brac"],["City Touch","citytouch"],["Bank Asia","bankasia"],["MTB","mtb"],["IFIC","ific"],["Islami Bank","islami"]];
 const BANNERS = ["Banner 1.png","Banner 2.png"];   // ব্যানার ছবি (GitHub-এ যে নামে আপলোড করেছেন)
 const CATS = ["সব","জিন্স","টি-শার্ট","পোলো","ক্যাপ","পারফিউম"];
 // img: নিজের ছবির লিংক বা ফাইল (যেমন "img/jeans1.jpg"). খালি থাকলে ইমোজি দেখাবে।
@@ -269,7 +296,7 @@ z70:"ঢাকার ভেতরে (৭০ ৳)",z130:"ঢাকার বা�
 sb:"সাবটোটাল",dlv:"ডেলিভারি",tot:"মোট",go:"WhatsApp-এ অর্ডার কনফার্ম করুন",
 noProd:"কোনো প্রোডাক্ট পাওয়া যায়নি।",add:"এখনই অর্ডার করুন",dec:"কমান",inc:"বাড়ান",
 empty:"কার্ট খালি। পছন্দের প্রোডাক্ট যোগ করুন।",free:"ফ্রি (৩ জিন্স কম্বো)",
-err:"নাম, সঠিক ১১ ডিজিটের মোবাইল নম্বর আর ঠিকানা দিন।",items:"{n} আইটেম",bnr:"ব্যানার",ft1:"সেরা মানের পণ্য",ft1d:"কম দামে টপ কোয়ালিটির পণ্য",ft2:"লাইভ চ্যাট সাপোর্ট",ft2d:"যেকোনো প্রয়োজনে WhatsApp-এ মেসেজ দিন",ft3:"দ্রুত ডেলিভারি",ft3d:"সারা দেশে দ্রুত ও নির্ভরযোগ্য ডেলিভারি",ft4:"নিরাপদ পেমেন্ট",ft4d:"পণ্য হাতে পেয়ে টাকা দিন",fq:"দ্রুত লিংক",fcon:"যোগাযোগ করুন",fdel:"ডেলিভারি পলিসি",ffol:"ফলো করুন",paym:"পেমেন্ট পদ্ধতি",cod:"ক্যাশ অন ডেলিভারি"},
+err:"নাম, সঠিক ১১ ডিজিটের মোবাইল নম্বর আর ঠিকানা দিন।",items:"{n} আইটেম",bnr:"ব্যানার",ft1:"সেরা মানের পণ্য",ft1d:"কম দামে টপ কোয়ালিটির পণ্য",ft2:"লাইভ চ্যাট সাপোর্ট",ft2d:"যেকোনো প্রয়োজনে WhatsApp-এ মেসেজ দিন",ft3:"দ্রুত ডেলিভারি",ft3d:"সারা দেশে দ্রুত ও নির্ভরযোগ্য ডেলিভারি",ft4:"নিরাপদ পেমেন্ট",ft4d:"পণ্য হাতে পেয়ে টাকা দিন",fq:"দ্রুত লিংক",fcon:"যোগাযোগ করুন",fdel:"ডেলিভারি পলিসি",ffol:"ফলো করুন",paym:"পেমেন্ট পদ্ধতি",cod:"ক্যাশ অন ডেলিভারি",dev:"ডিজাইন ও ডেভেলপ করেছেন",chT:"লাইভ চ্যাট",chG:"আসসালামু আলাইকুম! আপনাকে কীভাবে সাহায্য করতে পারি?",chP:"আপনার মেসেজ লিখুন…",chS:"WhatsApp-এ পাঠান",chA:"চ্যাট খুলুন"},
 en:{title:"Yathiq Shop – Jeans, T-Shirts, Polo, Caps & Perfume",
 top:"Home delivery all over Bangladesh · Cash on delivery · Free delivery on 3-piece jeans combo",
 sph:"Search products…",call:"Call us",cart:"Cart",menuAria:"Categories",
@@ -294,7 +321,7 @@ z70:"Inside Dhaka (৳70)",z130:"Outside Dhaka (৳130)",
 sb:"Subtotal",dlv:"Delivery",tot:"Total",go:"Confirm order on WhatsApp",
 noProd:"No products found.",add:"Order Now",dec:"Decrease",inc:"Increase",
 empty:"Your cart is empty. Add products you like.",free:"Free (3-jeans combo)",
-err:"Please enter your name, a valid 11-digit mobile number and your address.",items:"{n} items",bnr:"Banner",ft1:"High-quality Goods",ft1d:"Enjoy top quality items for less",ft2:"Live chat support",ft2d:"Message us on WhatsApp whenever you need help",ft3:"Express Shipping",ft3d:"Fast & reliable delivery options",ft4:"Safe Payment",ft4d:"Pay only after you receive your order",fq:"Quick Links",fcon:"Contact Us",fdel:"Delivery Policy",ffol:"Follow Us",paym:"Payment method",cod:"Cash on Delivery"}
+err:"Please enter your name, a valid 11-digit mobile number and your address.",items:"{n} items",bnr:"Banner",ft1:"High-quality Goods",ft1d:"Enjoy top quality items for less",ft2:"Live chat support",ft2d:"Message us on WhatsApp whenever you need help",ft3:"Express Shipping",ft3d:"Fast & reliable delivery options",ft4:"Safe Payment",ft4d:"Pay only after you receive your order",fq:"Quick Links",fcon:"Contact Us",fdel:"Delivery Policy",ffol:"Follow Us",paym:"Payment method",cod:"Cash on Delivery",dev:"Designed and Developed by",chT:"Live chat",chG:"Hello! How can we help you today?",chP:"Type your message…",chS:"Send on WhatsApp",chA:"Open chat"}
 };
 let lang="bn"; try{lang=localStorage.getItem("ys_lang")==="en"?"en":"bn"}catch(e){}
 const t=(k,v)=>{const s=(T[lang][k]??T.bn[k]??k);return v!=null?s.replace("{n}",v):s};
@@ -380,6 +407,19 @@ $("#go").onclick=()=>{
   });
   dots.onclick=e=>{const i=e.target.dataset.d;if(i!=null){show(+i);clearInterval(timer)}};
 })();
+/* পেমেন্ট লোগো */
+$("#pays").append(...PAYS.map(([n,f])=>{
+  const b=document.createElement("span"); b.className="pl"; b.title=n;
+  const im=new Image(); im.alt=n; im.src="pay/"+f+".png";
+  im.onerror=()=>{b.textContent=n}; b.append(im); return b;
+}));
+/* ডেভেলপার লিংক */
+if(DEV_FB){const d=$("#devl");d.href=DEV_FB;d.target="_blank";d.rel="noopener"}
+/* লাইভ চ্যাট (WhatsApp-এ মেসেজ যায়) */
+$("#chb").onclick=()=>$("#chat").classList.toggle("on");
+$("#chx").onclick=()=>$("#chat").classList.remove("on");
+$("#chs").onclick=()=>{const m=$("#chm").value.trim();window.open("https://wa.me/"+WA+(m?"?text="+encodeURIComponent(m):""),"_blank")};
+
 /* ছবিতে ক্লিক করলে বড় করে দেখা (জুম) */
 const lb=$("#lb"), lbi=$("#lbi");
 function openLb(src,alt){lbi.src=src;lbi.alt=alt;lbi.classList.remove("z");lbi.style.transformOrigin="50% 50%";lb.classList.add("on")}
