@@ -294,9 +294,13 @@ footer a{display:block;padding:4px 0}
   </div>
 </aside>
 
+<script src="config.js"></script>
 <script>
 /* admin প্যানেল থেকে সেভ করা ডেটা (data.json) — ফাইল না থাকলে নিচের ডিফল্ট ডেটা চলবে */
-var DATA=null;try{var xh=new XMLHttpRequest();xh.open("GET","data.json?t="+Math.floor(Date.now()/60000),false);xh.send();if(xh.status===200)DATA=JSON.parse(xh.responseText)}catch(e){}
+var DATA=null, C=window.YS_CFG||{};
+/* ১) ডেটাবেস (Supabase) থেকে, না পেলে ২) data.json থেকে */
+if(C.url&&C.key){try{var xs=new XMLHttpRequest();xs.open("GET",C.url+"/rest/v1/shop_data?id=eq.1&select=data",false);xs.setRequestHeader("apikey",C.key);xs.setRequestHeader("Authorization","Bearer "+C.key);xs.send();if(xs.status===200){var rr=JSON.parse(xs.responseText);if(rr[0]&&rr[0].data&&rr[0].data.products)DATA=rr[0].data}}catch(e){}}
+if(!DATA){try{var xh=new XMLHttpRequest();xh.open("GET","data.json?t="+Math.floor(Date.now()/60000),false);xh.send();if(xh.status===200)DATA=JSON.parse(xh.responseText)}catch(e){}}
 </script>
 <script>
 /* ====== এখানে নিজের তথ্য বদলান ====== */
@@ -476,8 +480,14 @@ $("#go").onclick=()=>{
   $("#msg").textContent="";
   window.fbq&&fbq("track","Lead"); window.gtag&&gtag("event","generate_lead");
   const k=calc();
+  const ordCode=(C.url&&C.key)?"YS-"+Date.now().toString(36).slice(-4).toUpperCase()+Math.random().toString(36).slice(2,4).toUpperCase():"";
+  if(ordCode){
+    const items=Object.keys(cart).map(id=>{const x=prod(id);return {id:x.id,name:x.n,size:id.split("|")[1]||"",qty:cart[id],price:x.p}});
+    try{fetch(C.url+"/rest/v1/orders",{method:"POST",keepalive:true,headers:{apikey:C.key,Authorization:"Bearer "+C.key,"Content-Type":"application/json",Prefer:"return=minimal"},
+      body:JSON.stringify({code:ordCode,name:nm,phone:ph,address:ad,zone:$("#zn").selectedIndex===0?"ঢাকার ভেতরে":"ঢাকার বাইরে",items:items,subtotal:k.sub,discount:k.disc,delivery:k.dl,total:k.tot,promo:promo?promo.code:null,status:"pending"})}).catch(function(){})}catch(e){}
+  }
   const lines=Object.keys(cart).map(id=>{const x=prod(id),sz=id.split("|")[1];return `• ${x.n}${sz?` [সাইজ: ${sz}]`:""} x${cart[id]} = ${fmtW(x.p*cart[id])}`}).join("\n");
-  const txt=`নতুন অর্ডার (Yathiq Shop)\n${lines}\n\nসাবটোটাল: ${fmtW(k.sub)}${k.disc?`\nডিসকাউন্ট (${promo.code}): −${fmtW(k.disc)}`:""}\nডেলিভারি: ${k.free?"ফ্রি":fmtW(k.dl)}\nমোট: ${fmtW(k.tot)}\n\nনাম: ${nm}\nমোবাইল: ${ph}\nঠিকানা: ${ad}\nপেমেন্ট: ক্যাশ অন ডেলিভারি`;
+  const txt=`নতুন অর্ডার (Yathiq Shop)${ordCode?`\nঅর্ডার নম্বর: ${ordCode}`:""}\n${lines}\n\nসাবটোটাল: ${fmtW(k.sub)}${k.disc?`\nডিসকাউন্ট (${promo.code}): −${fmtW(k.disc)}`:""}\nডেলিভারি: ${k.free?"ফ্রি":fmtW(k.dl)}\nমোট: ${fmtW(k.tot)}\n\nনাম: ${nm}\nমোবাইল: ${ph}\nঠিকানা: ${ad}\nপেমেন্ট: ক্যাশ অন ডেলিভারি`;
   window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(txt),"_blank");
 };
 (function(){
@@ -633,6 +643,7 @@ lbi.ontouchmove=e=>{if(lbi.classList.contains("z")&&e.touches[0])pan(e.touches[0
 lb.onclick=$("#lbx").onclick=closeLb;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLb()});
 applyLang();saveWish();route();
+if(C.url&&C.key){try{if(!sessionStorage.getItem("ys_v")){sessionStorage.setItem("ys_v","1");fetch(C.url+"/rest/v1/visits",{method:"POST",keepalive:true,headers:{apikey:C.key,Authorization:"Bearer "+C.key,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({path:location.pathname.slice(0,200),ref:(document.referrer||"").slice(0,300)})}).catch(function(){})}}catch(e){}}
 </script>
 </body>
 </html>
