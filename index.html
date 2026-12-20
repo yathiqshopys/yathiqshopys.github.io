@@ -32,7 +32,7 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 .menu a{font-size:17px;font-weight:500;text-transform:uppercase;white-space:nowrap;color:var(--ink);padding:6px 0;border-bottom:2px solid transparent}
 .menu a:hover,.menu a.on{color:var(--g);border-color:var(--g)}
 .hero{position:relative;margin-top:6px}
-.bn{position:relative;overflow:hidden;background:var(--g);color:#fff;aspect-ratio:21/9;min-height:240px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:20px;padding:0 6%}
+.bn{position:relative;overflow:hidden;background:var(--g);color:#fff;aspect-ratio:5/2;min-height:260px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:20px;padding:0 6%}
 .bn>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
 .bn>img.on{opacity:1}
 .dots{position:absolute;left:0;right:0;bottom:14px;display:none;justify-content:center;gap:8px;z-index:2}
@@ -49,7 +49,56 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid 
 .ct span{display:block;font-size:46px;line-height:1.2;margin-bottom:6px}
 .ct:hover{border-color:var(--g);background:var(--g3)}
 .ctt{text-align:center}
-.ph img{cursor:zoom-in}
+.ph,.card h3{cursor:pointer}
+.wl{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:16px;white-space:nowrap;color:var(--ink)}
+.wl.on{border-color:#d11;color:#d11}
+.wl b{font-size:13px;margin-left:4px}
+.crumb{font-size:14px;color:var(--mut);margin:22px 0 14px}
+.crumb a:hover{color:var(--g)}
+.pdg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,.85fr);gap:28px;align-items:start}
+.gm{position:relative;aspect-ratio:1;background:linear-gradient(145deg,var(--g3),#cfe0d5);display:grid;place-items:center;overflow:hidden;border-radius:4px}
+.gm img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.gm .big{font-size:120px}
+.gx{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0003;font-size:20px;color:var(--g)}
+.gt{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.gt button{width:72px;height:72px;padding:0;border:2px solid transparent;background:#fff;border-radius:6px;overflow:hidden}
+.gt button.on{border-color:var(--g)}
+.gt img{width:100%;height:100%;object-fit:cover;display:block}
+.pi h1{font-size:28px;margin:0 0 14px;line-height:1.25}
+.pp{font-size:18px;margin-bottom:18px}
+.pp b{font-size:32px;color:var(--g)}
+.pp s{color:#d11;margin-left:10px;font-size:20px}
+.sl,.ql{font-weight:700;margin:14px 0 8px}
+.sz{display:flex;gap:10px;flex-wrap:wrap}
+.sz button{min-width:52px;height:46px;border:1px solid var(--line);background:#fff;font-size:16px;border-radius:2px;padding:0 10px}
+.sz button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.qb{display:inline-flex;border:1px solid var(--line)}
+.qb button{width:44px;height:44px;background:#fff;font-size:22px}
+.qb span{width:64px;display:grid;place-items:center;border-left:1px solid var(--line);border-right:1px solid var(--line);font-size:17px}
+.pb{display:flex;gap:12px;margin:18px 0 12px}
+.pb .go{flex:1}
+.wh{width:70px;border:1px solid var(--line);background:#fff;font-size:24px;color:#aaa;border-radius:8px}
+.wh.on{color:#d11}
+.pi>.go{width:100%;display:block}
+.pmsg{min-height:18px;font-size:14px;color:#b42318;margin-top:6px}
+.pmsg.ok{color:var(--g2)}
+.cc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.cc a{display:flex;gap:12px;align-items:center;border:1px solid var(--line);padding:14px;border-radius:8px;background:#fff;box-shadow:0 1px 4px #0001}
+.cc span{width:42px;height:42px;border-radius:50%;background:var(--sil);display:grid;place-items:center;font-size:20px;flex:none}
+.cc b{display:block;color:var(--g)}
+.inf{list-style:none;padding:14px 16px;border:2px dotted var(--ink);margin-bottom:16px}
+.inf li{padding:6px 0;font-size:15px}
+.inf li:before{content:"✓ ";color:var(--g);font-weight:700}
+.qbox{border:2px dotted var(--ink);padding:14px 16px}
+.qbox p{margin-bottom:6px}
+.qbox a{display:block;color:var(--g);font-weight:600;padding:3px 0}
+.tabs2{display:flex;background:#e9e9e9;margin-top:36px;overflow-x:auto}
+.tabs2 button{background:none;padding:15px 20px;font-weight:700;text-transform:uppercase;color:var(--ink);font-size:15px;white-space:nowrap}
+.tabs2 button.on{background:var(--g);color:#fff}
+.tp{padding:20px 4px;min-height:120px;line-height:1.8}
+.tp ul{padding-left:20px}
+@media(max-width:520px){.cc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.pdg{grid-template-columns:minmax(0,1fr)}.pdg>*{min-width:0}.pi h1{font-size:22px}.pp b{font-size:26px}}
 .lb{position:fixed;inset:0;background:#000d;z-index:60;display:none;align-items:center;justify-content:center;overflow:hidden}
 .lb.on{display:flex}
 .lb img{max-width:92vw;max-height:90vh;object-fit:contain;cursor:zoom-in;transition:transform .2s}
@@ -108,7 +157,7 @@ footer .flogo{color:#fff;font-weight:800;font-size:26px;margin-bottom:8px}
 .soc{margin-bottom:10px}
 footer .soc a{display:inline-grid;place-items:center;width:42px;height:42px;border:1px solid #fff;color:#fff;font-weight:700;margin:0 8px 8px 0;padding:0}
 footer .soc a:hover{background:#fff;color:var(--g)}
-.pay{display:flex;align-items:center;flex-wrap:wrap;gap:12px;border-top:1px solid #ffffff30;margin-top:26px;padding-top:18px!important;color:#fff}
+.pay{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;border-top:1px solid #ffffff30;margin-top:26px;padding-top:18px!important;color:#fff}
 .pay b{background:#fff;color:var(--g);padding:8px 16px;border-radius:6px}
 .feat{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;margin:56px 0 10px}
 .feat .ic{width:78px;height:78px;border-radius:50%;background:var(--g3);border:3px solid var(--g);display:grid;place-items:center;margin:0 auto 14px;font-size:34px}
@@ -148,6 +197,7 @@ footer a{display:block;padding:4px 0}
   </a>
   <div class="search"><input id="q" type="search" placeholder="প্রোডাক্ট খুঁজুন…" aria-label="প্রোডাক্ট খুঁজুন" data-ip="sph" data-ia="sph"></div>
   <a class="call" id="callb" href="#"><span data-i="call">কল করুন</span><b>01629797938</b></a>
+  <button class="wl" id="wl" type="button" aria-label="Wishlist">♡<b id="wlc">0</b></button>
   <button class="lang" id="lang" type="button" aria-label="Language / ভাষা">English</button>
   <button class="cartbtn" id="open"><span data-i="cart">কার্ট</span><b id="cnt">0</b></button>
 </div>
@@ -156,7 +206,7 @@ footer a{display:block;padding:4px 0}
 
 <section class="hero" id="top"><div class="w">
   <div class="bn" id="bn">
-    <!-- ব্যানার ছবি: ওপরে BANNERS লিস্টে নাম দিন (প্রস্তাবিত সাইজ ১৭০০×৬৮০ px / 21:9) -->
+    <!-- ব্যানার ছবি: ওপরে BANNERS লিস্টে নাম দিন (প্রস্তাবিত সাইজ ১৭০০×৬৮০ px) -->
     <div class="dots" id="dots"></div>
     <div class="bc">
       <h1 data-i="h1">প্রতিদিনের স্টাইল, সেরা কোয়ালিটিতে</h1>
@@ -200,6 +250,7 @@ footer a{display:block;padding:4px 0}
     <div><div class="ic">💳</div><h3 data-i="ft4">নিরাপদ পেমেন্ট</h3><p data-i="ft4d">পণ্য হাতে পেয়ে টাকা দিন</p></div>
   </div>
 </main>
+<section class="w" id="pd" hidden></section>
 
 <footer>
 <div class="w fg">
@@ -240,17 +291,20 @@ footer a{display:block;padding:4px 0}
 </aside>
 
 <script>
+/* admin প্যানেল থেকে সেভ করা ডেটা (data.json) — ফাইল না থাকলে নিচের ডিফল্ট ডেটা চলবে */
+var DATA=null;try{var xh=new XMLHttpRequest();xh.open("GET","data.json?t="+Math.floor(Date.now()/60000),false);xh.send();if(xh.status===200)DATA=JSON.parse(xh.responseText)}catch(e){}
+</script>
+<script>
 /* ====== এখানে নিজের তথ্য বদলান ====== */
-const WA = "8801629797938";            // WhatsApp নম্বর (দেশ কোডসহ, + ছাড়া)
-const FB="", YT="", TT="";   // নিজের Facebook / YouTube / TikTok পেজের লিংক বসান (খালি থাকলে আইকন দেখাবে না)
-const DEV_FB="";   // ডেভেলপারের Facebook প্রোফাইল লিংক (যেমন "https://www.facebook.com/...") — বসালে নামে ক্লিক করলে সেখানে যাবে
+let WA = "8801629797938";            // WhatsApp নম্বর (দেশ কোডসহ, + ছাড়া)
+let FB="", YT="", TT="";   // নিজের Facebook / YouTube / TikTok পেজের লিংক বসান (খালি থাকলে আইকন দেখাবে না)
+let DEV_FB="";   // ডেভেলপারের Facebook প্রোফাইল লিংক (যেমন "https://www.facebook.com/...") — বসালে নামে ক্লিক করলে সেখানে যাবে
 // পেমেন্ট/ব্যাংক লোগো: ছবি pay/ ফোল্ডারে রাখুন (যেমন pay/bkash.png). ছবি না থাকলে নাম লেখা দেখাবে।
 const PAYS=[["Visa","visa"],["Mastercard","mastercard"],["American Express","amex"],["bKash","bkash"],["Nagad","nagad"],["Rocket","rocket"],["Upay","upay"],["DBBL Nexus","dbbl"],["BRAC Bank","brac"],["City Touch","citytouch"],["Bank Asia","bankasia"],["MTB","mtb"],["IFIC","ific"],["Islami Bank","islami"]];
-// GitHub রিপোজিটরিতে ব্যানার যে নামে ও ফোল্ডারে আছে ঠিক সেটাই দিন (যেমন "Banner 1.jpg" বা "assets/banner-1.jpg")
-const BANNERS = ["Banner 1.jpg","Banner 2.jpg","Banner 3.jpg","Banner 4.jpg"];
-const CATS = ["সব","জিন্স","টি-শার্ট","পোলো","ক্যাপ","পারফিউম"];
+let BANNERS = ["Banner 1.png","Banner 2.png"];   // ব্যানার ছবি (GitHub-এ যে নামে আপলোড করেছেন)
+let CATS = ["সব","জিন্স","টি-শার্ট","পোলো","ক্যাপ","পারফিউম"];
 // img: নিজের ছবির লিংক বা ফাইল (যেমন "img/jeans1.jpg"). খালি থাকলে ইমোজি দেখাবে।
-const P = [
+let P = [
  {id:1,n:"Kingfisher Regular Fit জিন্স",c:"জিন্স",p:1250,o:1590,e:"👖",img:"King 1.png",t:"কম্বো"},
  {id:2,n:"Kingfisher Slim Fit জিন্স",c:"জিন্স",p:1290,o:1650,e:"👖",img:"King 2.png",t:"কম্বো"},
  {id:3,n:"Kingfisher Smart Fit জিন্স",c:"জিন্স",p:1350,o:1700,e:"👖",img:"",t:"কম্বো"},
@@ -264,10 +318,20 @@ const P = [
  {id:11,n:"ওউড পারফিউম ৫০ml",c:"পারফিউম",p:690,o:900,e:"🧴",img:"",t:"বেস্ট সেলার"}
 ];
 // ইংরেজি নাম (ENGLISH ভাষার জন্য). নতুন প্রোডাক্ট যোগ করলে এখানেও id অনুযায়ী ইংরেজি নাম দিন।
-const EN={1:"Kingfisher Regular Fit Jeans",2:"Kingfisher Slim Fit Jeans",3:"Kingfisher Smart Fit Jeans",4:"Premium Cotton T-Shirt",5:"Drop Shoulder T-Shirt",6:"Classic Polo Shirt",7:"Pique Cotton Polo",8:"Sports Cap",9:"Street Style Cap",10:"Fresh Perfume 50ml",11:"Oud Perfume 50ml"};
-const CL={"সব":"All","জিন্স":"Jeans","টি-শার্ট":"T-Shirt","পোলো":"Polo","ক্যাপ":"Cap","পারফিউম":"Perfume"};
+let EN={1:"Kingfisher Regular Fit Jeans",2:"Kingfisher Slim Fit Jeans",3:"Kingfisher Smart Fit Jeans",4:"Premium Cotton T-Shirt",5:"Drop Shoulder T-Shirt",6:"Classic Polo Shirt",7:"Pique Cotton Polo",8:"Sports Cap",9:"Street Style Cap",10:"Fresh Perfume 50ml",11:"Oud Perfume 50ml"};
+let CL={"সব":"All","জিন্স":"Jeans","টি-শার্ট":"T-Shirt","পোলো":"Polo","ক্যাপ":"Cap","পারফিউম":"Perfume"};
 const TG={"কম্বো":"Combo","নতুন":"New","বেস্ট সেলার":"Best Seller"};
 /* ===================================== */
+let FEE_IN=70, FEE_OUT=130;
+if(DATA){
+  const st=DATA.settings||{};
+  if(st.wa)WA=String(st.wa);
+  FB=st.fb||FB; YT=st.yt||YT; TT=st.tt||TT; DEV_FB=st.devFb||DEV_FB;
+  if(st.feeIn>=0)FEE_IN=+st.feeIn; if(st.feeOut>=0)FEE_OUT=+st.feeOut;
+  if(Array.isArray(DATA.banners))BANNERS=DATA.banners;
+  if(Array.isArray(DATA.cats)&&DATA.cats.length){CATS=["সব"].concat(DATA.cats.map(c=>c.bn));CL={"সব":"All"};DATA.cats.forEach(c=>CL[c.bn]=c.en||c.bn)}
+  if(Array.isArray(DATA.products)){P=DATA.products;EN={};P.forEach(x=>{if(x.en)EN[x.id]=x.en})}
+}
 const $=s=>document.querySelector(s), fmtW=n=>"৳"+n.toLocaleString("en-US"), fmt=n=>lang==="en"?n.toLocaleString("en-US")+" TK":fmtW(n);
 let cat="সব", q="", cart={};
 
@@ -280,7 +344,7 @@ h1:"প্রতিদিনের স্টাইল, সেরা কোয়
 hp:"জিন্স, টি-শার্ট, পোলো, ক্যাপ আর পারফিউম। অর্ডার করুন ঘরে বসে, পণ্য হাতে পেয়ে টাকা দিন।",
 b1:"কেনাকাটা শুরু করুন",b2:"কম্বো অফার",
 t1:"ক্যাশ অন ডেলিভারি",t1d:"পণ্য হাতে পেয়ে পেমেন্ট",
-t2:"সারা দেশে ডেলিভারি",t2d:"ঢাকায় ৭০ ৳, ঢাকার বাইরে ১৩০ ৳",
+t2:"সারা দেশে ডেলিভারি",t2d:"ঢাকায় {a} ৳, ঢাকার বাইরে {b} ৳",
 t3:"সেরা কোয়ালিটি",t3d:"বাছাই করা কাপড় ও ফিনিশিং",
 t4:"সহজ যোগাযোগ",t4d:"WhatsApp-এ দ্রুত উত্তর",
 cth:"ক্যাটেগরি",sh:"আমাদের কালেকশন",
@@ -293,11 +357,11 @@ f1:"মানসম্মত ফ্যাশন, সরাসরি আপনা
 copy:"© 2026 Yathiq Shop. সর্বস্বত্ব সংরক্ষিত।",
 fcAria:"কার্ট খুলুন",dh:"আপনার কার্ট",close:"বন্ধ করুন",
 nm:"আপনার নাম",ph:"মোবাইল নম্বর (01XXXXXXXXX)",ad:"পূর্ণ ঠিকানা",
-z70:"ঢাকার ভেতরে (৭০ ৳)",z130:"ঢাকার বাইরে (১৩০ ৳)",
+z70:"ঢাকার ভেতরে ({a} ৳)",z130:"ঢাকার বাইরে ({b} ৳)",
 sb:"সাবটোটাল",dlv:"ডেলিভারি",tot:"মোট",go:"WhatsApp-এ অর্ডার কনফার্ম করুন",
 noProd:"কোনো প্রোডাক্ট পাওয়া যায়নি।",add:"এখনই অর্ডার করুন",dec:"কমান",inc:"বাড়ান",
 empty:"কার্ট খালি। পছন্দের প্রোডাক্ট যোগ করুন।",free:"ফ্রি (৩ জিন্স কম্বো)",
-err:"নাম, সঠিক ১১ ডিজিটের মোবাইল নম্বর আর ঠিকানা দিন।",items:"{n} আইটেম",bnr:"ব্যানার",ft1:"সেরা মানের পণ্য",ft1d:"কম দামে টপ কোয়ালিটির পণ্য",ft2:"লাইভ চ্যাট সাপোর্ট",ft2d:"যেকোনো প্রয়োজনে WhatsApp-এ মেসেজ দিন",ft3:"দ্রুত ডেলিভারি",ft3d:"সারা দেশে দ্রুত ও নির্ভরযোগ্য ডেলিভারি",ft4:"নিরাপদ পেমেন্ট",ft4d:"পণ্য হাতে পেয়ে টাকা দিন",fq:"দ্রুত লিংক",fcon:"যোগাযোগ করুন",fdel:"ডেলিভারি পলিসি",ffol:"ফলো করুন",paym:"পেমেন্ট পদ্ধতি",cod:"ক্যাশ অন ডেলিভারি",dev:"ডিজাইন ও ডেভেলপ করেছেন",chT:"লাইভ চ্যাট",chG:"আসসালামু আলাইকুম! আপনাকে কীভাবে সাহায্য করতে পারি?",chP:"আপনার মেসেজ লিখুন…",chS:"WhatsApp-এ পাঠান",chA:"চ্যাট খুলুন"},
+err:"নাম, সঠিক ১১ ডিজিটের মোবাইল নম্বর আর ঠিকানা দিন।",items:"{n} আইটেম",bnr:"ব্যানার",ft1:"সেরা মানের পণ্য",ft1d:"কম দামে টপ কোয়ালিটির পণ্য",ft2:"লাইভ চ্যাট সাপোর্ট",ft2d:"যেকোনো প্রয়োজনে WhatsApp-এ মেসেজ দিন",ft3:"দ্রুত ডেলিভারি",ft3d:"সারা দেশে দ্রুত ও নির্ভরযোগ্য ডেলিভারি",ft4:"নিরাপদ পেমেন্ট",ft4d:"পণ্য হাতে পেয়ে টাকা দিন",fq:"দ্রুত লিংক",fcon:"যোগাযোগ করুন",fdel:"ডেলিভারি পলিসি",ffol:"ফলো করুন",paym:"পেমেন্ট পদ্ধতি",cod:"ক্যাশ অন ডেলিভারি",dev:"ডিজাইন ও ডেভেলপ করেছেন",chT:"লাইভ চ্যাট",chG:"আসসালামু আলাইকুম! আপনাকে কীভাবে সাহায্য করতে পারি?",chP:"আপনার মেসেজ লিখুন…",chS:"WhatsApp-এ পাঠান",chA:"চ্যাট খুলুন",home:"হোম",pPrice:"মূল্য:",selSize:"সাইজ বাছাই করুন:",qtyL:"পরিমাণ:",addc:"কার্টে যোগ করুন",ordn:"এখনই অর্ডার করুন",callNow:"কল করুন",msgNow:"মেসেজ করুন",d1:"সারা দেশে হোম ডেলিভারি",d2:"সেরা মানের পণ্য",d3:"ক্যাশ অন ডেলিভারি আছে",d4:"ঢাকার ভেতরে ডেলিভারি চার্জ {a} ৳",d5:"ঢাকার বাইরে ডেলিভারি চার্জ {b} ৳",qq:"পণ্য নিয়ে প্রশ্ন আছে? কল করুন",tDesc:"বিবরণ",tDel:"ডেলিভারি অপশন",tRev:"রিভিউ",noRev:"এখনো কোনো রিভিউ নেই।",defD:"মানসম্মত কাপড় ও নিখুঁত ফিনিশিং। সাইজ বা অন্য কিছু জানতে চাইলে WhatsApp-এ মেসেজ দিন।",delA:"ঢাকার ভেতরে ডেলিভারি চার্জ {a} ৳, ঢাকার বাইরে {b} ৳।",delB:"যেকোনো ৩টি জিন্স কিনলে ডেলিভারি চার্জ ফ্রি।",delC:"পণ্য হাতে পেয়ে টাকা দিন (ক্যাশ অন ডেলিভারি)।",needSize:"আগে সাইজ বাছাই করুন।",addedOk:"✓ কার্টে যোগ হয়েছে",zoomA:"বড় করে দেখুন",wishA:"উইশলিস্ট",sizeW:"সাইজ"},
 en:{title:"Yathiq Shop – Jeans, T-Shirts, Polo, Caps & Perfume",
 top:"Home delivery all over Bangladesh · Cash on delivery · Free delivery on 3-piece jeans combo",
 sph:"Search products…",call:"Call us",cart:"Cart",menuAria:"Categories",
@@ -305,7 +369,7 @@ h1:"Everyday style, best quality",
 hp:"Jeans, T-shirts, polo shirts, caps and perfume. Order from home and pay when you receive the product.",
 b1:"Start shopping",b2:"Combo offer",
 t1:"Cash on delivery",t1d:"Pay when you receive",
-t2:"Nationwide delivery",t2d:"৳70 inside Dhaka, ৳130 outside Dhaka",
+t2:"Nationwide delivery",t2d:"৳{a} inside Dhaka, ৳{b} outside Dhaka",
 t3:"Best quality",t3d:"Selected fabric and finishing",
 t4:"Easy contact",t4d:"Quick replies on WhatsApp",
 cth:"Categories",sh:"Our collection",
@@ -318,14 +382,15 @@ f1:"Quality fashion, delivered to your door.",f2h:"Info",f2a:"All products",f2b:
 copy:"© 2026 Yathiq Shop. All rights reserved.",
 fcAria:"Open cart",dh:"Your cart",close:"Close",
 nm:"Your name",ph:"Mobile number (01XXXXXXXXX)",ad:"Full address",
-z70:"Inside Dhaka (৳70)",z130:"Outside Dhaka (৳130)",
+z70:"Inside Dhaka (৳{a})",z130:"Outside Dhaka (৳{b})",
 sb:"Subtotal",dlv:"Delivery",tot:"Total",go:"Confirm order on WhatsApp",
 noProd:"No products found.",add:"Order Now",dec:"Decrease",inc:"Increase",
 empty:"Your cart is empty. Add products you like.",free:"Free (3-jeans combo)",
-err:"Please enter your name, a valid 11-digit mobile number and your address.",items:"{n} items",bnr:"Banner",ft1:"High-quality Goods",ft1d:"Enjoy top quality items for less",ft2:"Live chat support",ft2d:"Message us on WhatsApp whenever you need help",ft3:"Express Shipping",ft3d:"Fast & reliable delivery options",ft4:"Safe Payment",ft4d:"Pay only after you receive your order",fq:"Quick Links",fcon:"Contact Us",fdel:"Delivery Policy",ffol:"Follow Us",paym:"Payment method",cod:"Cash on Delivery",dev:"Designed and Developed by",chT:"Live chat",chG:"Hello! How can we help you today?",chP:"Type your message…",chS:"Send on WhatsApp",chA:"Open chat"}
+err:"Please enter your name, a valid 11-digit mobile number and your address.",items:"{n} items",bnr:"Banner",ft1:"High-quality Goods",ft1d:"Enjoy top quality items for less",ft2:"Live chat support",ft2d:"Message us on WhatsApp whenever you need help",ft3:"Express Shipping",ft3d:"Fast & reliable delivery options",ft4:"Safe Payment",ft4d:"Pay only after you receive your order",fq:"Quick Links",fcon:"Contact Us",fdel:"Delivery Policy",ffol:"Follow Us",paym:"Payment method",cod:"Cash on Delivery",dev:"Designed and Developed by",chT:"Live chat",chG:"Hello! How can we help you today?",chP:"Type your message…",chS:"Send on WhatsApp",chA:"Open chat",home:"Home",pPrice:"Price:",selSize:"Select Size:",qtyL:"Qty:",addc:"Add To Cart",ordn:"Order Now",callNow:"Call Now",msgNow:"Message Now",d1:"Home delivery all over the country.",d2:"Quality Product",d3:"Cash On Delivery Available",d4:"Delivery Charge Inside Dhaka {a} TK",d5:"Delivery Charge Outside Dhaka {b} TK",qq:"Have a question about this product? Please call",tDesc:"Description",tDel:"Delivery Options",tRev:"Reviews",noRev:"No reviews yet.",defD:"Quality fabric and neat finishing. Message us on WhatsApp if you need help with size or anything else.",delA:"Delivery charge: {a} TK inside Dhaka, {b} TK outside Dhaka.",delB:"Buy any 3 jeans and get free delivery.",delC:"Pay when you receive the product (Cash on Delivery).",needSize:"Please select a size first.",addedOk:"✓ Added to cart",zoomA:"View larger",wishA:"Wishlist",sizeW:"Size"}
 };
 let lang="bn"; try{lang=localStorage.getItem("ys_lang")==="en"?"en":"bn"}catch(e){}
-const t=(k,v)=>{const s=(T[lang][k]??T.bn[k]??k);return v!=null?s.replace("{n}",v):s};
+const num=n=>lang==="bn"?String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]):String(n);
+const t=(k,v)=>{const s=(T[lang][k]??T.bn[k]??k).replace("{a}",num(FEE_IN)).replace("{b}",num(FEE_OUT));return v!=null?s.replace("{n}",v):s};
 const cl=c=>lang==="en"?(CL[c]||c):c, tg=x=>lang==="en"?(TG[x]||x):x, pn=x=>lang==="en"?(EN[x.id]||x.n):x.n;
 function applyLang(){
   document.documentElement.lang=lang; document.title=t("title");
@@ -335,6 +400,7 @@ function applyLang(){
   $("#lang").textContent=lang==="en"?"বাংলা":"English";
   document.querySelectorAll("#dots button").forEach((d,j)=>d.setAttribute("aria-label",t("bnr")+" "+(j+1)));
   grid();draw();
+  if(curP){renderPD();document.title=pn(curP)+" – Yathiq Shop"}
 }
 $("#lang").onclick=()=>{lang=lang==="en"?"bn":"en";try{localStorage.setItem("ys_lang",lang)}catch(e){}applyLang()};
 
@@ -342,29 +408,28 @@ function grid(){
   $("#chips").innerHTML=CATS.map(c=>`<button class="chip ${c===cat?"on":""}" data-c="${c}">${cl(c)}</button>`).join("");
   $("#menuw").innerHTML=CATS.map(c=>`<a href="#shop" class="${c===cat?"on":""}" data-cat="${c}">${cl(c)}</a>`).join("");
   $("#cts").innerHTML=CATS.filter(c=>c!=="সব").map(c=>{const e=P.find(p=>p.c===c);return `<a class="ct" href="#shop" data-cat="${c}"><span data-cat="${c}">${e?e.e:""}</span>${cl(c)}</a>`}).join("");
-  const L=P.filter(x=>(cat==="সব"||x.c===cat)&&(x.n+" "+(EN[x.id]||"")).toLowerCase().includes(q));
-  $("#grid").innerHTML=L.length?L.map(x=>`<article class="card"><div class="ph">${x.o>x.p?`<span class="off">${Math.round((x.o-x.p)/x.o*100)}%</span>`:""}${x.t?`<span class="tag">${tg(x.t)}</span>`:""}${x.img?`<img src="${encodeURI(x.img)}" alt="${pn(x)}" loading="lazy">`:x.e}</div><div class="info"><h3>${pn(x)}</h3><div class="pr">${fmt(x.p)}<s>${fmt(x.o)}</s></div><button class="add" data-a="${x.id}">${t("add")}</button></div></article>`).join(""):`<p class="empty">${t("noProd")}</p>`;
+  const L=P.filter(x=>(cat==="সব"||x.c===cat)&&(!wishOnly||wish.includes(x.id))&&(x.n+" "+(EN[x.id]||"")).toLowerCase().includes(q));
+  $("#grid").innerHTML=L.length?L.map(x=>`<article class="card"><div class="ph" data-v="${x.id}">${x.o>x.p?`<span class="off">${Math.round((x.o-x.p)/x.o*100)}%</span>`:""}${x.t?`<span class="tag">${tg(x.t)}</span>`:""}${x.img?`<img src="${encodeURI(x.img)}" alt="${pn(x)}" loading="lazy">`:x.e}</div><div class="info"><h3 data-v="${x.id}">${pn(x)}</h3><div class="pr">${fmt(x.p)}<s>${fmt(x.o)}</s></div><button class="add" data-v="${x.id}">${t("add")}</button></div></article>`).join(""):`<p class="empty">${t("noProd")}</p>`;
 }
 function calc(){
   let sub=0,n=0,jeans=0;
-  for(const id in cart){const x=P.find(p=>p.id==id);sub+=x.p*cart[id];n+=cart[id];if(x.c==="জিন্স")jeans+=cart[id]}
+  for(const id in cart){const x=prod(id);sub+=x.p*cart[id];n+=cart[id];if(x.c==="জিন্স")jeans+=cart[id]}
   const zone=+$("#zn").value, free=jeans>=3, dl=n?(free?0:zone):0;
   return {sub,n,dl,free,tot:sub+dl};
 }
 function draw(){
   const k=calc(); $("#cnt").textContent=k.n;
   $("#fct").textContent=k.sub.toLocaleString("en-US")+(lang==="en"?" TK":" ৳"); $("#fci").textContent=t("items",k.n);
-  $("#items").innerHTML=k.n?Object.keys(cart).map(id=>{const x=P.find(p=>p.id==id);return `<div class="it"><span class="e">${x.e}</span><div>${pn(x)}<br><b>${fmt(x.p*cart[id])}</b></div><div class="qty"><button data-m="${id}" aria-label="${t('dec')}">−</button><span>${cart[id]}</span><button data-p="${id}" aria-label="${t('inc')}">+</button></div></div>`}).join(""):`<p class="empty">${t("empty")}</p>`;
+  $("#items").innerHTML=k.n?Object.keys(cart).map(id=>{const x=prod(id),sz=id.split("|")[1];return `<div class="it"><span class="e">${x.img?`<img src="${encodeURI(x.img)}" alt="" style="width:46px;height:46px;object-fit:cover;border-radius:6px;display:block">`:x.e}</span><div>${pn(x)}${sz?` <small>(${t("sizeW")}: ${sz})</small>`:""}<br><b>${fmt(x.p*cart[id])}</b></div><div class="qty"><button data-m="${id}" aria-label="${t('dec')}">−</button><span>${cart[id]}</span><button data-p="${id}" aria-label="${t('inc')}">+</button></div></div>`}).join(""):`<p class="empty">${t("empty")}</p>`;
   $("#co").style.display=k.n?"grid":"none";
   $("#sb").textContent=fmt(k.sub); $("#dl").textContent=k.free?t("free"):fmt(k.dl); $("#tt").textContent=fmt(k.tot);
 }
 const toggle=on=>{$("#dr").classList.toggle("on",on);$("#ov").classList.toggle("on",on)};
 document.addEventListener("click",e=>{
   const t=e.target;
-  const im=t.closest&&t.closest(".ph img"); if(im){openLb(im.src,im.alt);return}
-  if(t.dataset.c){cat=t.dataset.c;grid()}
-  if(t.dataset.cat){cat=t.dataset.cat;grid()}
-  if(t.dataset.a){cart[t.dataset.a]=(cart[t.dataset.a]||0)+1;draw();toggle(true)}
+  const vv=t.closest&&t.closest("[data-v]"); if(vv){location.hash="p="+vv.dataset.v;return}
+  if(t.dataset.c){cat=t.dataset.c;wishOnly=false;grid()}
+  if(t.dataset.cat){cat=t.dataset.cat;wishOnly=false;grid()}
   if(t.dataset.p){cart[t.dataset.p]++;draw()}
   if(t.dataset.m){if(--cart[t.dataset.m]<=0)delete cart[t.dataset.m];draw()}
 });
@@ -372,51 +437,41 @@ $("#q").oninput=e=>{q=e.target.value.trim().toLowerCase();grid()};
 $("#open").onclick=$("#fc").onclick=()=>toggle(true);
 $("#callb").href="tel:+"+WA; $("#close").onclick=$("#ov").onclick=()=>toggle(false);
 $("#zn").onchange=draw;
-$("#wa").href=$("#wa2").href="https://wa.me/"+WA;
+$("#wa").href=$("#wa2").href="https://wa.me/"+WA; $("#wa").textContent="WhatsApp: +"+WA;
+if(WA.startsWith("880"))$("#callb b").textContent="0"+WA.slice(3);
+$("#zn").options[0].value=FEE_IN; $("#zn").options[1].value=FEE_OUT;
 $("#soc").innerHTML=[["f","Facebook",FB],["▶","YouTube",YT],["♪","TikTok",TT],["WA","WhatsApp","https://wa.me/"+WA]].filter(x=>x[2]).map(x=>`<a href="${x[2]}" target="_blank" rel="noopener" aria-label="${x[1]}">${x[0]}</a>`).join("");
 $("#go").onclick=()=>{
   const nm=$("#nm").value.trim(),ph=$("#ph").value.trim(),ad=$("#ad").value.trim();
   if(!nm||!/^01\d{9}$/.test(ph)||!ad){$("#msg").textContent=t("err");return}
   $("#msg").textContent="";
   const k=calc();
-  const lines=Object.keys(cart).map(id=>{const x=P.find(p=>p.id==id);return `• ${x.n} x${cart[id]} = ${fmtW(x.p*cart[id])}`}).join("\n");
+  const lines=Object.keys(cart).map(id=>{const x=prod(id),sz=id.split("|")[1];return `• ${x.n}${sz?` [সাইজ: ${sz}]`:""} x${cart[id]} = ${fmtW(x.p*cart[id])}`}).join("\n");
   const txt=`নতুন অর্ডার (Yathiq Shop)\n${lines}\n\nসাবটোটাল: ${fmtW(k.sub)}\nডেলিভারি: ${k.free?"ফ্রি":fmtW(k.dl)}\nমোট: ${fmtW(k.tot)}\n\nনাম: ${nm}\nমোবাইল: ${ph}\nঠিকানা: ${ad}\nপেমেন্ট: ক্যাশ অন ডেলিভারি`;
   window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(txt),"_blank");
 };
-/* ব্যানার লোডার: .jpg/.jpeg/.png fallback + রুট/assets পাথ চেক */
 (function(){
-  const bn=$("#bn"), dots=$("#dots"), items=[]; let cur=0, timer;
-  const candidates=src=>{
-    if(/^https?:\/\//i.test(src)||src.includes("/"))return [src];
-    const base=src.replace(/\.(jpe?g|png|webp)$/i,"");
-    return [src,base+".jpg",base+".jpeg",base+".png","assets/"+src,"images/"+src].filter((v,i,a)=>a.indexOf(v)===i);
-  };
+  const bn=$("#bn"), dots=$("#dots"), imgs=[]; let cur=0, timer;
   function show(i){
-    const L=items.filter(x=>x.ok); if(!L.length)return;
+    const L=imgs.filter(x=>x.ok); if(!L.length)return;
     cur=(i+L.length)%L.length;
     L.forEach((x,j)=>x.el.classList.toggle("on",j===cur));
     [...dots.children].forEach((d,j)=>d.classList.toggle("on",j===cur));
   }
   function build(){
-    const L=items.filter(x=>x.ok);
+    const L=imgs.filter(x=>x.ok);
     dots.innerHTML=L.map((_,j)=>`<button aria-label="${t("bnr")} ${j+1}" data-d="${j}"></button>`).join("");
     bn.classList.toggle("has-img",L.length>0);
     show(0); clearInterval(timer);
     if(L.length>1)timer=setInterval(()=>show(cur+1),4500);
   }
   BANNERS.forEach((src,i)=>{
-    const list=candidates(src);
     const el=new Image(), o={el,ok:false};
-    let idx=0;
     el.alt="Yathiq Shop "+t("bnr")+" "+(i+1);
     el.onload=()=>{o.ok=true;build()};
-    el.onerror=()=>{
-      idx++;
-      if(idx<list.length)el.src=encodeURI(list[idx]);
-      else el.remove();
-    };
-    el.src=encodeURI(list[0]);
-    bn.insertBefore(el,bn.firstChild); items.push(o);
+    el.onerror=()=>el.remove();
+    el.src=encodeURI(src);
+    bn.insertBefore(el,bn.firstChild); imgs.push(o);
   });
   dots.onclick=e=>{const i=e.target.dataset.d;if(i!=null){show(+i);clearInterval(timer)}};
 })();
@@ -433,6 +488,88 @@ $("#chb").onclick=()=>$("#chat").classList.toggle("on");
 $("#chx").onclick=()=>$("#chat").classList.remove("on");
 $("#chs").onclick=()=>{const m=$("#chm").value.trim();window.open("https://wa.me/"+WA+(m?"?text="+encodeURIComponent(m):""),"_blank")};
 
+/* ====== প্রোডাক্ট ডিটেইল পেজ, উইশলিস্ট ====== */
+const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const SZD={"জিন্স":["28","30","32","34","36"],"টি-শার্ট":["M","L","XL","XXL"],"পোলো":["M","L","XL","XXL"]};
+const sizesOf=x=>x.sz!==undefined?String(x.sz).split(",").map(v=>v.trim()).filter(Boolean):(SZD[x.c]||[]);
+const prod=k=>P.find(p=>p.id==String(k).split("|")[0]);
+let curP=null, gal=[], gi=0, selSize="", qtyN=1, ptab="d", wishOnly=false, wish=[];
+try{wish=JSON.parse(localStorage.getItem("ys_wish")||"[]")}catch(e){}
+const saveWish=()=>{try{localStorage.setItem("ys_wish",JSON.stringify(wish))}catch(e){}$("#wlc").textContent=wish.length;$("#wl").classList.toggle("on",wishOnly)};
+const callNum=()=>WA.startsWith("880")?"0"+WA.slice(3):"+"+WA;
+
+function renderTab(){
+  const x=curP; let h="";
+  if(ptab==="d")h=`<p>${esc(lang==="en"?(x.de||t("defD")):(x.d||t("defD"))).replace(/\n/g,"<br>")}</p>`;
+  else if(ptab==="l")h=`<ul><li>${t("delA")}</li><li>${t("delB")}</li><li>${t("delC")}</li></ul>`;
+  else h=`<p>${t("noRev")}</p>`;
+  $("#tp").innerHTML=h;
+  document.querySelectorAll("#pd .tabs2 button").forEach(b=>b.classList.toggle("on",b.dataset.pt===ptab));
+}
+function renderPD(){
+  const x=curP, sz=sizesOf(x), nm=esc(pn(x));
+  $("#pd").innerHTML=`
+  <div class="crumb"><a href="#top">${t("home")}</a> › <a href="#shop" data-cat="${esc(x.c)}">${esc(cl(x.c))}</a></div>
+  <div class="pdg">
+    <div><div class="gm">${gal.length?`<img id="gmi" src="${encodeURI(gal[gi])}" alt="${nm}" data-zoom="1"><button class="gx" data-zoom="1" aria-label="${t("zoomA")}">⤢</button>`:`<span class="big">${x.e||"📦"}</span>`}</div>
+    ${gal.length>1?`<div class="gt">${gal.map((g,i)=>`<button class="${i===gi?"on":""}" data-g="${i}"><img src="${encodeURI(g)}" alt=""></button>`).join("")}</div>`:""}</div>
+    <div class="pi">
+      <h1>${nm}</h1>
+      <div class="pp">${t("pPrice")} <b>${fmt(x.p)}</b>${x.o>x.p?` <s>${fmt(x.o)}</s>`:""}</div>
+      ${sz.length?`<div class="sl">${t("selSize")}</div><div class="sz">${sz.map(v=>`<button class="${v===selSize?"on":""}" data-sz="${esc(v)}">${esc(v)}</button>`).join("")}</div>`:""}
+      <div class="ql">${t("qtyL")}</div>
+      <div class="qb"><button data-q="-1" aria-label="${t("dec")}">−</button><span>${qtyN}</span><button data-q="1" aria-label="${t("inc")}">+</button></div>
+      <div class="pmsg" id="pmsg" role="alert"></div>
+      <div class="pb"><button class="go" data-pa="add">🛒 ${t("addc")}</button><button class="wh ${wish.includes(x.id)?"on":""}" data-wish="1" aria-label="${t("wishA")}">♥</button></div>
+      <button class="go" data-pa="order">${t("ordn")} ✓</button>
+      <div class="cc"><a href="tel:+${WA}"><span>📞</span><div>${t("callNow")}<b>${callNum()}</b></div></a><a href="https://wa.me/${WA}" target="_blank" rel="noopener"><span>💬</span><div>${t("msgNow")}<b>${callNum()}</b></div></a></div>
+    </div>
+    <aside>
+      <ul class="inf"><li>${t("d1")}</li><li>${t("d2")}</li><li>${t("d3")}</li><li>${t("d4")}</li><li>${t("d5")}</li></ul>
+      <div class="qbox"><p>${t("qq")}</p><a href="tel:+${WA}">📞 ${callNum()}</a></div>
+    </aside>
+  </div>
+  <div class="tabs2"><button data-pt="d">${t("tDesc")}</button><button data-pt="l">${t("tDel")}</button><button data-pt="r">${t("tRev")}</button></div>
+  <div class="tp" id="tp"></div>`;
+  renderTab();
+}
+function showProduct(id){
+  const x=P.find(p=>p.id==id); if(!x){location.hash="shop";return}
+  curP=x; gal=[x.img].concat(x.imgs||[]).filter(Boolean); gi=0; selSize=""; qtyN=1; ptab="d";
+  $("#top").hidden=true; document.querySelector("main").hidden=true; $("#pd").hidden=false;
+  renderPD(); document.title=pn(x)+" – Yathiq Shop"; window.scrollTo(0,0);
+}
+function showShopView(){
+  const was=!$("#pd").hidden; curP=null;
+  $("#pd").hidden=true; $("#top").hidden=false; document.querySelector("main").hidden=false;
+  document.title=t("title");
+  if(was){const el=location.hash.length>1&&document.getElementById(location.hash.slice(1)); if(el)el.scrollIntoView(); else window.scrollTo(0,0)}
+}
+function route(){const m=location.hash.match(/^#p=(\d+)/); m?showProduct(+m[1]):showShopView()}
+window.addEventListener("hashchange",route);
+
+$("#pd").addEventListener("click",e=>{
+  const b=e.target.closest("[data-g],[data-sz],[data-q],[data-pa],[data-wish],[data-pt],[data-zoom]"); if(!b||!curP)return;
+  const d=b.dataset;
+  if(d.g!=null){gi=+d.g;renderPD()}
+  else if(d.sz!=null){selSize=d.sz;renderPD()}
+  else if(d.q!=null){qtyN=Math.max(1,Math.min(99,qtyN+(+d.q)));renderPD()}
+  else if(d.pt){ptab=d.pt;renderTab()}
+  else if(d.zoom){openLb(encodeURI(gal[gi]),pn(curP))}
+  else if(d.wish){const i=wish.indexOf(curP.id); i<0?wish.push(curP.id):wish.splice(i,1); saveWish(); renderPD()}
+  else if(d.pa){
+    const need=sizesOf(curP).length>0&&!selSize, m=$("#pmsg");
+    if(need){m.className="pmsg";m.textContent=t("needSize");return}
+    const key=curP.id+(selSize?"|"+selSize:"");
+    cart[key]=(cart[key]||0)+qtyN; draw();
+    if(d.pa==="order")toggle(true); else{m.className="pmsg ok";m.textContent=t("addedOk")}
+  }
+});
+$("#wl").onclick=()=>{
+  wishOnly=!wishOnly; cat="সব"; saveWish(); grid();
+  if(location.hash==="#shop")$("#shop").scrollIntoView(); else location.hash="shop";
+};
+
 /* ছবিতে ক্লিক করলে বড় করে দেখা (জুম) */
 const lb=$("#lb"), lbi=$("#lbi");
 function openLb(src,alt){lbi.src=src;lbi.alt=alt;lbi.classList.remove("z");lbi.style.transformOrigin="50% 50%";lb.classList.add("on")}
@@ -447,7 +584,7 @@ lbi.onmousemove=e=>{if(lbi.classList.contains("z"))pan(e.clientX,e.clientY)};
 lbi.ontouchmove=e=>{if(lbi.classList.contains("z")&&e.touches[0])pan(e.touches[0].clientX,e.touches[0].clientY)};
 lb.onclick=$("#lbx").onclick=closeLb;
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeLb()});
-applyLang();
+applyLang();saveWish();route();
 </script>
 </body>
 </html>
