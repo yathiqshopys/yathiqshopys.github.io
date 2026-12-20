@@ -1,0 +1,10 @@
+{
+  "name": "Yathiq Shop",
+  "short_name": "Yathiq",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0c4a24",
+  "icons": [{ "src": "ys-Photoroom.png", "sizes": "any", "type": "image/png", "purpose": "any" }]
+}
