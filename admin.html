@@ -118,6 +118,17 @@ ol li{margin-bottom:4px}
 .sw i{width:28px;height:28px;border-radius:50%;display:block;border:1px solid #0002}
 .or{display:grid;grid-template-columns:90px minmax(0,1.2fr) minmax(0,1.6fr) 90px 150px auto;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line);font-size:14px}
 .or.h{font-size:12.5px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--line)}
+
+.rb{display:flex;gap:6px;justify-content:flex-end}
+.or small{display:block}
+.odh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}.odp{color:var(--mut);font-size:13px}
+.odg{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}.odg>div{display:grid;gap:18px}
+.odi{display:grid;grid-template-columns:minmax(0,1fr) auto 90px;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.odi b{text-align:right}
+.odr{display:flex;justify-content:space-between;padding:7px 0;font-size:14px}
+.odt{margin:12px 0 0 auto;width:max-content;min-width:200px;background:var(--g3);border:1px solid var(--line);border-radius:12px;padding:12px 18px}.odt small{display:block;color:var(--g)}.odt b{font-size:26px;color:var(--g)}
+.odn{background:var(--sil);border-radius:8px;padding:10px 12px;font-size:14px;white-space:pre-line;margin-bottom:10px}
+.chips .chip.cr{cursor:pointer;border:1px solid var(--line);background:#fff}.chips .chip.cr.on{background:var(--g);color:#fff;border-color:var(--g)}
+@media(max-width:900px){.odg{grid-template-columns:minmax(0,1fr)}.odi{grid-template-columns:minmax(0,1fr) auto}.odi b{grid-column:2}}
 .or small{display:block;color:var(--mut)}
 .rv{display:grid;grid-template-columns:1fr 1.5fr 170px auto;gap:12px;align-items:start;border-bottom:1px solid var(--line);padding:14px 0}
 .pm{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 90px auto;gap:10px;align-items:end;margin-bottom:12px}
@@ -341,7 +352,7 @@ const EN_D={
 "কার্টে পণ্য রেখে চলে যাওয়া ক্রেতাকে মনে করিয়ে দিতে তার যোগাযোগের তথ্য আর সার্ভার লাগে। আপনার শপে ক্রেতার নাম-নম্বর জানা যায় শুধু WhatsApp-এ অর্ডার পাঠালে।":"To remind a customer who left items in the cart, you need their contact details and a server. In your shop, a customer's name and number are known only when they send an order.",
 "এটি অন্য প্ল্যাটফর্মের এক্সপার্ট ভাড়া করার সেবা। এই শপে এর কোনো ব্যবস্থা নেই।":"This is a service for hiring experts on another platform. This shop has no such feature.",
 "রাকিব, ঢাকা":"Rakib, Dhaka","ফাহিম, সিলেট":"Fahim, Sylhet","সুমন, চট্টগ্রাম":"Suman, Chattogram",
-"অ্যাডমিন":"Admin","কালেকশন":"Collection","পাবলিশ পেজ":"Publish page","এ অর্ডার":"Order on","বাংলা":"বাংলা"
+"অ্যাডমিন":"Admin","অর্ডার নং":"Order No.","ঢাকার ভেতরে":"Inside Dhaka","ঢাকার বাইরে":"Outside Dhaka","পেমেন্ট":"Payment","ক্যাশ অন ডেলিভারি":"Cash on Delivery","বিকাশ":"bKash","খুলুন":"Open","অর্ডার সামারি":"Order summary","সাবটোটাল":"Subtotal","ডিসকাউন্ট":"Discount","ডেলিভারি চার্জ":"Delivery charge","গ্র্যান্ড টোটাল":"Grand total","কুরিয়ার ও ডেলিভারি তথ্য":"Courier & delivery information","অন্যান্য":"Other","ট্র্যাকিং / কনসাইনমেন্ট আইডি":"Tracking / consignment ID","কুরিয়ার বেছে নিয়ে আইডি বসান, তারপর \"সেভ করুন\" চাপুন। কুরিয়ারের পার্সেল বুকিং কুরিয়ারের নিজের প্যানেল থেকে করতে হবে।":"Pick a courier and enter the ID, then press \"Save\". Parcel booking must be done from the courier's own panel.","অর্ডার নোট":"Order note","কাস্টমারের নোট ও পেমেন্ট":"Customer note & payment","ইন্টারনাল নোট (কাস্টমার দেখবে না)":"Internal note (not shown to customer)","এই অর্ডার সম্পর্কে নোট লিখুন…":"Add any internal notes about this order…","অর্ডার স্ট্যাটাস":"Order status","কাস্টমারের তথ্য":"Customer information","কাস্টমারের নাম":"Customer name","কল":"Call","আগের":"Previous","পরের":"Next","প্রিন্ট":"Print","✓ সেভ হয়েছে":"✓ Saved","ডেটাবেসে কুরিয়ার কলাম নেই। Supabase SQL Editor-এ orders-courier.sql চালান।":"The database has no courier columns. Run orders-courier.sql in the Supabase SQL Editor.","সেভ হয়নি":"Could not save","কালেকশন":"Collection","পাবলিশ পেজ":"Publish page","এ অর্ডার":"Order on","বাংলা":"বাংলা"
 };
 const EN_RX=[[/মোট (\d+)টি। ছবি না দিলে ইমোজি দেখাবে। শেষে "পাবলিশ" চাপুন।/g,"Total $1 products. An emoji is shown if there is no image. Finally press \"Publish\"."],[/(\d+)\s*টি\b/g,"$1"],[/(\d+)টি/g,"$1"]];
 const _bd="০১২৩৪৫৬৭৮৯", _dg=s=>s.replace(/[০-৯]/g,d=>_bd.indexOf(d));
@@ -410,7 +421,7 @@ async function cnt(path){const r=await sb(path,{headers:{Prefer:"count=exact",Ra
 async function loadStats(){
   try{STAT.vt=await cnt("/rest/v1/visits?select=id");STAT.vd=await cnt("/rest/v1/visits?select=id&created_at=gte."+encodeURIComponent(new Date(new Date().setHours(0,0,0,0)).toISOString()))}catch(e){}
 }
-const mapOrd=r=>({id:r.id,d:(r.created_at||"").slice(0,10),created:r.created_at,n:r.name,p:r.phone,a:r.address,i:(r.items||[]).map(x=>x.name+(x.size?" ("+x.size+")":"")+(x.qty?" x"+x.qty:"")).join(", "),total:r.total,s:r.status,o:r.note||"",code:r.code||"",promo:r.promo||""});
+const mapOrd=r=>({id:r.id,d:(r.created_at||"").slice(0,10),created:r.created_at,n:r.name,p:r.phone,a:r.address,i:(r.items||[]).map(x=>x.name+(x.size?" ("+x.size+")":"")+(x.qty?" x"+x.qty:"")).join(", "),total:r.total,s:r.status,o:r.note||"",code:r.code||"",promo:r.promo||"",items:r.items||[],sub:r.subtotal,disc:r.discount,dlv:r.delivery,zone:r.zone||"",courier:r.courier||"",trk:r.tracking||"",inote:r.internal_note||""});
 async function ordLoad(){const r=await sb("/rest/v1/orders?select=*&order=created_at.desc&limit=1000");ORD=(await r.json()).map(mapOrd)}
 async function ordSet(i,v){
   try{if(CLOUD)await sb("/rest/v1/orders?id=eq."+ORD[i].id,{method:"PATCH",body:{status:v},headers:{Prefer:"return=minimal"}});ORD[i].s=v;if(!CLOUD)saveOrd()}
@@ -461,7 +472,7 @@ const NAV=[["dash","ড্যাশবোর্ড","grid"],["orders","অর্
 "শপ ও গ্রোথ",["manage","ম্যানেজ শপ","store"],["analytics","অ্যানালিটিক্স","trend"],["themes","থিম","palette"],["builder","থিম বিল্ডার","wand"],["landing","ল্যান্ডিং পেজ","layout"],["app","মোবাইল অ্যাপ","phone"],["spotlights","স্পটলাইট","play","i"],["blog","ব্লগ","book","i"],["abandoned","অ্যাবানডন্ড কার্ট","cartx","i"],["promos","প্রোমো কোড","ticket"],["experts","এক্সপার্ট","award","i"],
 "সেটআপ",["settings","সেটিংস","sliders"],["publish","পাবলিশ","up"]];
 function render(keepScroll){
-  $("#nav").innerHTML=NAV.map(n=>typeof n==="string"?`<div class="grp">${n}</div>`:`<button class="ni ${n[0]===tab?"on":""}" data-tab="${n[0]}">${ico(n[2])}${n[1]}${n[3]==="i"?'<span class="bd">সার্ভার লাগে</span>':""}${n[0]==="publish"&&dirty?'<span class="dot"></span>':""}</button>`).join("");
+  $("#nav").innerHTML=NAV.map(n=>typeof n==="string"?`<div class="grp">${n}</div>`:`<button class="ni ${(n[0]===tab||(tab==="order"&&n[0]==="orders"))?"on":""}" data-tab="${n[0]}">${ico(n[2])}${n[1]}${n[3]==="i"?'<span class="bd">সার্ভার লাগে</span>':""}${n[0]==="publish"&&dirty?'<span class="dot"></span>':""}</button>`).join("");
   upd();
   const y=scrollY;
   $("#pn").innerHTML=(VIEWS[tab]||vDash)();
@@ -620,8 +631,68 @@ VIEWS.orders=()=>{
     <div><label>স্ট্যাটাস</label><select id="of_s">${Object.entries(OS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div><div><label>নোট</label><input id="of_o"></div></div>
     <div class="act"><button class="btn p" data-act="saveO">সেভ করুন</button></div></div>`:""}
   <div class="or h"><span>তারিখ</span><span>কাস্টমার</span><span>পণ্য</span><span>মোট</span><span>স্ট্যাটাস</span><span></span></div>`+
-  (L.map(([o,i])=>`<div class="or"><span>${esc(o.d)}<small>${esc(o.code||"")}</small></span><span><b>${esc(o.n)}</b><small>${esc(o.p)}</small></span><span>${esc(o.i)}<small>${esc(o.a)}${o.o?" · "+esc(o.o):""}</small></span><span>৳${esc(o.total)}</span><select data-os="${i}">${Object.entries(OS).map(([k,v])=>`<option value="${k}" ${o.s===k?"selected":""}>${v}</option>`).join("")}</select><button class="btn s d" data-act="delO" data-i="${i}">মুছুন</button></div>`).join("")||`<p class="hint" style="padding:16px 0">কোনো অর্ডার নেই।</p>`)+`</div>`;
+  (L.map(([o,i])=>`<div class="or"><span>${esc(o.d)}<small>${esc(o.code||"")}</small></span><span><b>${esc(o.n)}</b><small>${esc(o.p)}</small></span><span>${esc(o.i)}<small>${esc(o.a)}${o.o?" · "+esc(o.o):""}</small></span><span>৳${esc(o.total)}${o.courier?`<small>${esc(o.courier)}</small>`:""}</span><select data-os="${i}">${Object.entries(OS).map(([k,v])=>`<option value="${k}" ${o.s===k?"selected":""}>${v}</option>`).join("")}</select><span class="rb"><button class="btn s" data-act="openO" data-i="${i}">খুলুন</button><button class="btn s d" data-act="delO" data-i="${i}">মুছুন</button></span></div>`).join("")||`<p class="hint" style="padding:16px 0">কোনো অর্ডার নেই।</p>`)+`</div>`;
 };
+
+const COURIERS=["Steadfast","Pathao","RedX","Paperfly","eCourier","Sundarban","Other"];
+let curO=0;
+function readOD(){
+  const o=ORD[curO]; if(!o||!$("#od_n"))return;
+  o.n=$("#od_n").value.trim(); o.p=$("#od_p").value.trim(); o.a=$("#od_a").value.trim();
+  o.trk=$("#od_t").value.trim(); o.inote=$("#od_i").value; o.s=$("#od_s").value;
+}
+VIEWS.order=()=>{
+  const o=ORD[curO]; if(!o){tab="orders";return VIEWS.orders()}
+  const raw=Array.isArray(o.items)?o.items:[];
+  const sub=o.sub!=null?+o.sub:+o.total||0, disc=+o.disc||0, dlv=+o.dlv||0;
+  const rows=raw.length?raw.map(x=>`<div class="odi"><span>${esc(x.name)}${x.size?` <small>(${esc(x.size)})</small>`:""}</span><span>${x.qty?esc(x.qty)+" × ৳"+esc(x.price||0):""}</span><b>${x.qty?"৳"+((+x.price||0)*(+x.qty)).toLocaleString("en-US"):""}</b></div>`).join(""):`<div class="odi"><span>${esc(o.i)}</span><span></span><b></b></div>`;
+  const ph=(o.p||"").replace(/\D/g,""), wa=ph.startsWith("01")?"88"+ph:ph;
+  return `<div class="odh"><button class="btn s" data-act="backO">← ${"অর্ডার"}</button><h1 style="margin:0">অর্ডার নং #${esc(o.code||o.id)}</h1><span class="odp">${curO+1} / ${ORD.length}</span>
+    <span class="grow"></span><button class="btn s" data-act="prevO" ${curO<=0?"disabled":""}>‹ আগের</button><button class="btn s" data-act="nextO" ${curO>=ORD.length-1?"disabled":""}>পরের ›</button>
+    <button class="btn" data-act="printO">${ico("dl")} প্রিন্ট</button><button class="btn p" data-act="saveOD">${ico("up")} সেভ করুন</button></div>
+  <div class="odg"><div>
+    <div class="card"><h2>অর্ডার সামারি</h2>${rows}
+      <div class="odr"><span>সাবটোটাল</span><span>৳${sub.toLocaleString("en-US")}</span></div>
+      ${disc?`<div class="odr"><span>ডিসকাউন্ট${o.promo?" ("+esc(o.promo)+")":""}</span><span>−৳${disc.toLocaleString("en-US")}</span></div>`:""}
+      <div class="odr"><span>ডেলিভারি চার্জ${o.zone?" ("+esc(o.zone)+")":""}</span><span>৳${dlv.toLocaleString("en-US")}</span></div>
+      <div class="odt"><small>গ্র্যান্ড টোটাল</small><b>৳${(+o.total||0).toLocaleString("en-US")}</b></div></div>
+    <div class="card"><h2>কুরিয়ার ও ডেলিভারি তথ্য</h2>
+      <div class="chips">${COURIERS.map(c=>`<button class="chip cr ${o.courier===c?"on":""}" data-act="cour" data-v="${c}">${c==="Other"?"অন্যান্য":c}</button>`).join("")}</div>
+      <div class="f"><div><label>ট্র্যাকিং / কনসাইনমেন্ট আইডি</label><input id="od_t" value="${esc(o.trk)}" placeholder="..."></div></div>
+      <p class="hint">কুরিয়ার বেছে নিয়ে আইডি বসান, তারপর "সেভ করুন" চাপুন। কুরিয়ারের পার্সেল বুকিং কুরিয়ারের নিজের প্যানেল থেকে করতে হবে।</p></div>
+    <div class="card"><h2>অর্ডার নোট</h2>
+      ${o.o?`<label>কাস্টমারের নোট ও পেমেন্ট</label><div class="odn">${esc(o.o)}</div>`:""}
+      <label>ইন্টারনাল নোট (কাস্টমার দেখবে না)</label><textarea id="od_i" rows="3" placeholder="এই অর্ডার সম্পর্কে নোট লিখুন…">${esc(o.inote)}</textarea></div>
+  </div><div>
+    <div class="card"><h2>অর্ডার স্ট্যাটাস</h2><select id="od_s">${Object.entries(OS).map(([k,v])=>`<option value="${k}" ${o.s===k?"selected":""}>${v}</option>`).join("")}</select>
+      <p class="hint">${esc(o.d||"")}</p></div>
+    <div class="card"><h2>কাস্টমারের তথ্য</h2>
+      <label>কাস্টমারের নাম</label><input id="od_n" value="${esc(o.n)}">
+      <label>মোবাইল</label><input id="od_p" type="tel" value="${esc(o.p)}">
+      <div class="tool" style="margin:8px 0"><a class="btn s" href="tel:${esc(o.p)}">কল</a><a class="btn s" target="_blank" rel="noopener" href="https://wa.me/${esc(wa)}">WhatsApp</a></div>
+      <label>ঠিকানা</label><input id="od_a" value="${esc(o.a)}"></div>
+  </div></div>`;
+};
+async function saveOD(){
+  readOD(); const o=ORD[curO]; if(!o)return;
+  if(CLOUD){
+    try{await sb("/rest/v1/orders?id=eq."+o.id,{method:"PATCH",body:{name:o.n,phone:o.p,address:o.a,status:o.s,courier:o.courier||null,tracking:o.trk||null,internal_note:o.inote||null},headers:{Prefer:"return=minimal"}})}
+    catch(e){alert(/column|courier|tracking|internal/i.test(e.message)?"ডেটাবেসে কুরিয়ার কলাম নেই। Supabase SQL Editor-এ orders-courier.sql চালান। ("+e.message+")":"সেভ হয়নি: "+e.message);return}
+  }else saveOrd();
+  const b=$("#pn .btn.p"); if(b){const t=b.innerHTML;b.textContent="✓ সেভ হয়েছে";setTimeout(()=>{if(b.isConnected)b.innerHTML=t},1500)}
+}
+function printOD(){
+  readOD(); const o=ORD[curO]; if(!o)return;
+  const raw=Array.isArray(o.items)?o.items:[]; const w=window.open("","_blank"); if(!w)return;
+  const rows=raw.length?raw.map(x=>`<tr><td>${esc(x.name)}${x.size?" ("+esc(x.size)+")":""}</td><td>${esc(x.qty)}</td><td>৳${esc(x.price)}</td><td>৳${((+x.price||0)*(+x.qty||0)).toLocaleString("en-US")}</td></tr>`).join(""):`<tr><td colspan="4">${esc(o.i)}</td></tr>`;
+  w.document.write(`<!doctype html><meta charset="utf-8"><title>Order ${esc(o.code||o.id)}</title><style>body{font:14px system-ui,sans-serif;padding:28px;max-width:720px;margin:auto}table{width:100%;border-collapse:collapse;margin:14px 0}td,th{border-bottom:1px solid #ddd;padding:8px;text-align:left}.r{text-align:right}</style>
+  <h2>Yathiq Shop</h2><p><b>Order #${esc(o.code||o.id)}</b> · ${esc(o.d)}</p>
+  <p><b>${esc(o.n)}</b><br>${esc(o.p)}<br>${esc(o.a)}${o.zone?"<br>"+esc(o.zone):""}</p>
+  <table><tr><th>Item</th><th>Qty</th><th>Price</th><th>Total</th></tr>${rows}</table>
+  <p class="r">Subtotal: ৳${esc(o.sub!=null?o.sub:o.total)}${o.disc?"<br>Discount: −৳"+esc(o.disc):""}<br>Delivery: ৳${esc(o.dlv||0)}<br><b>Grand total: ৳${esc(o.total)}</b></p>
+  ${o.courier?`<p>Courier: ${esc(o.courier)}${o.trk?" · "+esc(o.trk):""}</p>`:""}${o.o?`<p>${esc(o.o).replace(/\n/g,"<br>")}</p>`:""}<script>onload=()=>print()<\/script>`);
+  w.document.close();
+}
 async function saveOrder(){
   const g=id=>$("#"+id).value.trim(), o={id:Date.now(),d:g("of_d")||today(),n:g("of_n"),p:g("of_p"),a:g("of_a"),i:g("of_i"),total:+g("of_t")||0,s:g("of_s"),o:g("of_o")};
   if(!o.n&&!o.p){alert("কাস্টমারের নাম বা মোবাইল দিন।");return}
@@ -753,6 +824,13 @@ document.addEventListener("click",async e=>{
   else if(a==="addM"){D.promos.push({code:"",type:"pct",value:10,min:0,active:true});bd();render(true)}
   else if(a==="delM"){D.promos.splice(i,1);bd();render(true)}
   else if(a==="toggleOF"){showOF=!showOF;render(true)}
+  else if(a==="openO"){curO=+b.dataset.i;tab="order";render();scrollTo(0,0)}
+  else if(a==="backO"){readOD();tab="orders";render();scrollTo(0,0)}
+  else if(a==="prevO"){readOD();if(curO>0)curO--;render();scrollTo(0,0)}
+  else if(a==="nextO"){readOD();if(curO<ORD.length-1)curO++;render();scrollTo(0,0)}
+  else if(a==="cour"){readOD();const o=ORD[curO];o.courier=o.courier===b.dataset.v?"":b.dataset.v;render(true)}
+  else if(a==="saveOD"){await saveOD()}
+  else if(a==="printO"){printOD()}
   else if(a==="saveO"){await saveOrder()}
   else if(a==="delO"){if(confirm("অর্ডারটি মুছবেন?"))await ordDel(i)}
   else if(a==="csv")csvOrders();
