@@ -497,7 +497,7 @@ if(WA.startsWith("880"))$("#callb b").textContent="0"+WA.slice(3);
 $("#soc").innerHTML=[["f","Facebook",FB],["▶","YouTube",YT],["♪","TikTok",TT],["WA","WhatsApp","https://wa.me/"+WA]].filter(x=>x[2]).map(x=>`<a href="${x[2]}" target="_blank" rel="noopener" aria-label="${x[1]}">${x[0]}</a>`).join("");
 $("#go").onclick=()=>{toggle(false);if(location.hash==="#checkout")route();else location.hash="checkout"};
 /* ===== চেকআউট পেজ ===== */
-const BK=((DATA&&DATA.settings&&DATA.settings.bkash)||"").toString().trim();
+const BK=String((DATA&&DATA.settings&&DATA.settings.bkash!==undefined)?DATA.settings.bkash:"01629797938").trim();
 function buildCk(keep){
   const old={};
   if(keep){["cnm","cph","cad","cknote","ctrx"].forEach(i=>{const e=$("#"+i);if(e)old[i]=e.value});old.acc=$("#cacc")&&$("#cacc").checked;old.pc=$("#pcode")&&$("#pcode").value}
