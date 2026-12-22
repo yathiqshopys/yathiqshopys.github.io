@@ -229,7 +229,7 @@ const ico=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</sv
 
 /* ===== ডিফল্ট ডেটা (data.json না থাকলে এটাই শুরু হবে) ===== */
 const DEF={
- settings:{wa:"8801629797938",feeIn:70,feeOut:130,comboQty:3,fb:"",yt:"",tt:"",devFb:"",ga:"",pixel:""},
+ settings:{wa:"8801629797938",feeIn:70,feeOut:130,comboQty:3,fb:"",yt:"",tt:"",devFb:"",bkash:"",ga:"",pixel:""},
  theme:{preset:"green",g:"#0c4a24",g2:"#1b7a3e",g3:"#e7f1ea"},
  texts:{},
  policies:{},
@@ -461,7 +461,8 @@ function vSettings(){
     ${f("fb","Facebook পেজ লিংক","https://facebook.com/...")}
     ${f("yt","YouTube লিংক","https://youtube.com/...")}
     ${f("tt","TikTok লিংক","https://tiktok.com/...")}
-    ${f("devFb","ডেভেলপার (Md. Liton Shikder) Facebook লিংক","https://facebook.com/...")}</div></div>`;
+    ${f("devFb","ডেভেলপার (Md. Liton Shikder) Facebook লিংক","https://facebook.com/...")}
+    ${f("bkash","বিকাশ নম্বর (Send Money) — খালি থাকলে শুধু ক্যাশ অন ডেলিভারি","01XXXXXXXXX")}</div></div>`;
 }
 function vPublish(){
   const n=Object.keys(pending).length;
