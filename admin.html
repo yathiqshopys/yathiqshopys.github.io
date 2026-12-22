@@ -177,6 +177,7 @@ ol li{margin-bottom:4px}
       <span class="grow"></span>
       <span class="st" id="st"></span>
       <button class="btn p" id="pubTop"></button>
+      <button class="btn s" id="alang" type="button">English</button>
       <button class="btn s" id="logout" hidden>লগআউট</button>
       <div class="av" title="Yathiq Shop">Y</div>
     </header>
@@ -189,7 +190,7 @@ ol li{margin-bottom:4px}
 <div class="lg2" id="login" hidden><form class="lgc" id="lgf"><h1>Yathiq Shop</h1><p>অ্যাডমিনে ঢুকতে লগইন করুন</p>
   <label>ইমেইল</label><input id="lg_e" type="email" autocomplete="username" required>
   <label>পাসওয়ার্ড</label><input id="lg_p" type="password" autocomplete="current-password" required>
-  <div class="lge" id="lge" role="alert"></div><button class="btn p" id="lgb" type="submit">লগইন</button></form></div>
+  <div class="lge" id="lge" role="alert"></div><button class="btn p" id="lgb" type="submit">লগইন</button><button class="btn s" id="alang2" type="button" style="margin-top:10px">English</button></form></div>
 <script src="config.js"></script>
 <script>
 /* ===== আইকন ===== */
@@ -277,6 +278,103 @@ function upd(){
 const bd=()=>{dirty=true;upd();const d=$("#nav .ni[data-tab=publish] .dot");if(!d)render(true)};
 
 /* ===== Supabase (ক্লাউড ডেটাবেস) ===== */
+/* ===== ভাষা: বাংলা / English ===== */
+let ALANG="bn"; try{ALANG=localStorage.getItem("ys_alang")==="en"?"en":"bn"}catch(e){}
+const EN_D={
+"শুভ সকাল":"Good morning","শুভ দুপুর":"Good afternoon","শুভ বিকাল":"Good afternoon","শুভ সন্ধ্যা":"Good evening","শুভ রাত্রি":"Good night",
+"আজ দোকান সাজিয়ে নিন, কাস্টমার অপেক্ষায়।":"Set up your shop today, customers are waiting.",
+"অ্যাডমিনে ঢুকতে লগইন করুন":"Log in to open the admin","ইমেইল":"Email","পাসওয়ার্ড":"Password","লগইন":"Log in","লগআউট":"Log out","লগইন:":"Login:","ডেটাবেস:":"Database:",
+"লগইন হয়নি, ইমেইল/পাসওয়ার্ড দেখুন":"Login failed. Check your email/password","লগইন করুন":"Please log in","সেশন শেষ, আবার লগইন করুন":"Session expired, please log in again",
+"ড্যাশবোর্ড":"Dashboard","অর্ডার":"Orders","প্রোডাক্ট":"Products","প্রোডাক্ট রিভিউ":"Product Reviews","ক্যাটেগরি":"Categories","ব্যানার":"Banners","কাস্টমার":"Customers","বুকিং":"Bookings",
+"শপ ও গ্রোথ":"Shop & Growth","ম্যানেজ শপ":"Manage Shop","অ্যানালিটিক্স":"Analytics","থিম":"Themes","থিম বিল্ডার":"Theme Builder","ল্যান্ডিং পেজ":"Landing Pages","মোবাইল অ্যাপ":"Mobile App",
+"স্পটলাইট":"Spotlights","ব্লগ":"Blog","অ্যাবানডন্ড কার্ট":"Abandoned Cart","প্রোমো কোড":"Promo Codes","এক্সপার্ট":"Experts","সেটিংস":"Settings","পাবলিশ":"Publish","সেভ করুন":"Save","সেভ ও লাইভ":"Save & Live","সেভ ও লাইভ করুন":"Save & go live",
+"শপ দেখুন":"View shop","লিংক কপি":"Copy link","শপের লিংক কপি":"Copy shop link","কপি":"Copy","কপি হয়েছে":"Copied","মেনু":"Menu","বন্ধ করুন":"Close",
+"সেটআপ":"Setup","সার্ভার লাগে":"Needs server","এই ফিচার এখানে চালু নেই":"This feature is not available here","সার্ভার লাগে এমন ফিচার":"Features that need a server",
+"সক্রিয় প্রোডাক্ট":"Active products","চালু ব্যানার":"Active banners","ডিসকাউন্টে আছে":"On discount","গড় ডিসকাউন্ট":"Avg. discount","আজকের আয়":"Today's revenue","আজকের অর্ডার":"Today's orders","মোট কাস্টমার":"Total customers","ওয়েবসাইট ভিজিট":"Website visits","অর্ডার (খাতায়)":"Orders (notebook)","ডেলিভার্ড বিক্রি":"Delivered sales","মোট খরচ":"Total spent",
+"আয়ের চার্ট":"Revenue chart","শেষ 30 দিন":"Last 30 days","শেষ 30 দিনের আয়":"Last 30 days revenue","স্ট্যাটাস অনুযায়ী অর্ডার":"Orders by status","ক্যাটেগরি অনুযায়ী প্রোডাক্ট":"Products by category","সাম্প্রতিক প্রোডাক্ট":"Recent products","দ্রুত কাজ":"Quick actions",
+"নতুন প্রোডাক্ট":"New product","ব্যানার বদলান":"Change banner","ডেলিভারি চার্জ / WhatsApp":"Delivery charge / WhatsApp","পাবলিশ বাকি":"Publish pending","সব ঠিক আছে":"All good",
+"অপেক্ষমান":"Pending","কনফার্ম":"Confirmed","পাঠানো হয়েছে":"Shipped","ডেলিভার্ড":"Delivered","বাতিল":"Cancelled","সব স্ট্যাটাস":"All statuses",
+"অর্ডার সরাসরি আপনার WhatsApp-এ আসে।":"Orders come straight to your WhatsApp.","\"অর্ডার\" পেজে নিজে লিখে রাখার খাতা আছে (শুধু এই ব্রাউজারে সেভ থাকে)।":"The Orders page has a notebook to record orders yourself (saved in this browser only).",
+"শপ থেকে কাস্টমার অর্ডার দিলেই এখানে চলে আসে (সাথে WhatsApp-এও যায়)। স্ট্যাটাস বদলান, দরকারে CSV নিন।":"Customer orders from the shop arrive here (and also go to WhatsApp). Change the status and download CSV if needed.",
+"WhatsApp-এ আসা অর্ডার এখানে নিজে লিখে রাখুন। এই খাতা":"Write down orders received on WhatsApp here. This notebook is",
+"শুধু এই ব্রাউজারে":"in this browser only","শুধু এই ব্রাউজারে থাকে।":"is kept in this browser only.","অর্ডার খাতা (শুধু এই ব্রাউজারে)":"Order notebook (this browser only)","নতুন অর্ডার":"New order","CSV ডাউনলোড":"Download CSV","অর্ডারটি মুছবেন?":"Delete this order?",
+"কোনো অর্ডার নেই।":"No orders.","কোনো প্রোডাক্ট নেই।":"No products.","কোনো প্রোডাক্ট পাওয়া যায়নি।":"No products found.","কোনো ক্যাটেগরি নেই।":"No categories.","কোনো কোড নেই।":"No codes.","এখনো কোনো কাস্টমার নেই।":"No customers yet.",
+"কাস্টমারের নাম বা মোবাইল দিন।":"Enter the customer's name or mobile.","মোছা যায়নি":"Could not delete","স্ট্যাটাস বদলানো যায়নি":"Could not change status",
+"\"অর্ডার\" খাতায় যাদের অর্ডার লিখেছেন, তাদের তালিকা (মোবাইল নম্বর ধরে মেলানো)। শুধু এই ব্রাউজারে থাকে।":"Customers from orders you wrote in the notebook (matched by mobile number). Kept in this browser only.",
+"তারিখ":"Date","নাম":"Name","মোবাইল":"Mobile","ঠিকানা":"Address","পণ্য":"Items","মোট":"Total","স্ট্যাটাস":"Status","নোট":"Note","নাম ও জায়গা":"Name & place","কাস্টমারের":"Customer's","কাস্টমারের নাম":"Customer name","অর্ডার সংখ্যা":"Orders","মোট টাকা":"Total amount",
+"পণ্য (যেমন":"Items (e.g.","নতুন ক্যাটেগরি":"New category","নতুন ব্যানার":"New banner","নতুন কোড":"New code","নতুন রিভিউ":"New review","নতুন":"New","ছবি যোগ":"Add image","ছবি আপলোড":"Upload image","ছবি বদলান":"Change image","ছবির পাথ":"Image path","অতিরিক্ত ছবি (প্রোডাক্ট পেজের গ্যালারি)":"Extra images (product page gallery)",
+"প্রোডাক্ট খুঁজুন…":"Search products…","সম্পাদনা":"Edit","মুছুন":"Delete","↑ উপরে":"↑ Up","↓ নিচে":"↓ Down","ইমোজি":"Emoji","ট্যাগ":"Tag","কম্বো":"Combo","বেস্ট সেলার":"Best Seller","দাম":"Price","বিক্রয় মূল্য ৳":"Selling price ৳","আগের দাম ৳":"Old price ৳","বাংলা নাম":"Bangla name","নাম (বাংলা)":"Name (Bangla)","বিবরণ (বাংলা)":"Description (Bangla)","সাইজ (কমা দিয়ে, না থাকলে খালি)":"Sizes (comma separated, empty if none)",
+"ক্যাটেগরিটি মুছবেন?":"Delete this category?","প্রোডাক্টটি মুছবেন?":"Delete this product?","রিভিউটি মুছবেন?":"Delete this review?","নাম বদলালে ওই ক্যাটেগরির প্রোডাক্টও নিজে থেকে বদলে যাবে। মুছলে আগে প্রোডাক্ট অন্য ক্যাটেগরিতে সরিয়ে নিন।":"Renaming a category updates its products automatically. Before deleting, move its products to another category.",
+"জিন্স":"Jeans","টি-শার্ট":"T-Shirt","পোলো":"Polo","ক্যাপ":"Cap","পারফিউম":"Perfume","সব":"All",
+"এই পেজ":"This page","যে কেউ খুলতে পারবে, কিন্তু":"can be opened by anyone, but",
+"ব্যানার":"Banners","সবচেয়ে ভালো সাইজ 1700×680 px (5:2)। একাধিক দিলে নিজে নিজে স্লাইড করবে। ছবি না থাকলে সবুজ ডিফল্ট ব্যানার দেখাবে।":"Best size 1700×680 px (5:2). Multiple banners slide automatically. With no images, the green default banner is shown.",
+"রেটিং":"Rating","কোথায় দেখাবে":"Where to show","হোম পেজ":"Home page","পুরো শপ":"Whole shop","পেজ লিংক":"Page link","লিংক":"Link","লোড":"Load",
+"কাস্টমারের <b>আসল</b> রিভিউ বসান।":"Add your customers' <b>genuine</b> reviews.",
+"রিভিউ বসান। \"হোম পেজ\" বেছে নিলে হোম পেজে, প্রোডাক্ট বেছে নিলে সেই প্রোডাক্টের Reviews ট্যাবে দেখাবে। সব মুছে দিলে হোম পেজ থেকে সেকশনটি সরে যাবে।":"Add reviews. Choosing \"Home page\" shows it on the home page; choosing a product shows it in that product's Reviews tab. Delete all to remove the section from the home page.",
+"আসল":"genuine","রিভিউ (বাংলা)":"Review (Bangla)","প্রোডাক্ট":"Products","রিভিউ":"Review",
+"কাস্টমারের আসল রিভিউ বসান।":"Add your customers' genuine reviews.",
+"ডেলিভারি চার্জ":"Delivery charge","যোগাযোগ ও ডেলিভারি":"Contact & delivery","WhatsApp নম্বর (দেশ কোডসহ, + ছাড়া)":"WhatsApp number (with country code, no +)","ঢাকার ভেতরে ডেলিভারি চার্জ ৳":"Inside Dhaka delivery charge ৳","ঢাকার বাইরে ডেলিভারি চার্জ ৳":"Outside Dhaka delivery charge ৳",
+"বিকাশ নম্বর (Send Money) — খালি থাকলে শুধু ক্যাশ অন ডেলিভারি":"bKash number (Send Money) — leave empty for Cash on Delivery only","সোশ্যাল লিংক":"Social links","Facebook পেজ লিংক":"Facebook page link","ডেভেলপার (Md. Liton Shikder) Facebook লিংক":"Developer (Md. Liton Shikder) Facebook link","অফার":"Offer",
+"কতটি জিন্স কিনলে ডেলিভারি ফ্রি":"How many jeans for free delivery","৩টি জিন্স কিনলে ডেলিভারি ফ্রি হওয়ার নিয়ম আগের মতোই থাকবে।":"The rule of free delivery on 3 jeans stays the same.",
+"সাইটের লেখা":"Site text","শপের লেখা আর পলিসি এখান থেকে বদলান। খালি রাখলে ডিফল্ট লেখা দেখাবে।":"Change the shop's text and policies here. Leave empty to show the default text.",
+"{q} লিখলে সেখানে ফ্রি-ডেলিভারির জিন্স সংখ্যা বসবে।":"Writing {q} there will insert the free-delivery jeans count.","উপরের ঘোষণা বার":"Top announcement bar","হিরো শিরোনাম":"Hero title","হিরো লেখা":"Hero text","ফুটারের সংক্ষিপ্ত পরিচিতি":"Footer short intro","(বাংলা)":"(Bangla)",
+"পলিসি (ফুটারের লিংকে ক্লিক করলে পপআপে দেখাবে)":"Policies (shown in a popup when the footer link is clicked)","আপনার নিজের নিয়ম লিখুন। খালি থাকলে ক্রেতা \"শীঘ্রই যোগ করা হবে\" দেখবে।":"Write your own rules. If empty, the customer sees \"Coming soon\".",
+"ডেলিভারি পলিসি":"Delivery policy","রিটার্ন ও এক্সচেঞ্জ পলিসি":"Return & exchange policy","প্রাইভেসি পলিসি":"Privacy policy","শীঘ্রই যোগ করা হবে":"Coming soon",
+"খালি থাকলে ডিফল্ট লেখা দেখাবে":"Default text is shown if empty","খালি রাখতে পারেন":"You may leave empty",
+"সারা বাংলাদেশে হোম ডেলিভারি · ক্যাশ অন ডেলিভারি · {q} পিস জিন্স কম্বোতে ডেলিভারি ফ্রি":"Home delivery all over Bangladesh · Cash on delivery · Free delivery on {q}-piece jeans combo","প্রতিদিনের স্টাইল, সেরা কোয়ালিটিতে":"Everyday style, best quality","জিন্স, টি-শার্ট, পোলো, ক্যাপ আর পারফিউম। অর্ডার করুন ঘরে বসে, পণ্য হাতে পেয়ে টাকা দিন।":"Jeans, T-shirts, polos, caps and perfume. Order from home, pay when you receive.","মানসম্মত ফ্যাশন, সরাসরি আপনার দরজায়।":"Quality fashion, right at your door.",
+"শপের মূল রঙ বেছে নিন। পাবলিশ করলে সাইটে বদলাবে। এই অ্যাডমিন পেজেও প্রিভিউ দেখাবে।":"Choose the shop's main color. It changes the site when published, and previews on this admin page too.","সবুজ (ডিফল্ট)":"Green (default)","নীল":"Blue","কালো":"Black","মেরুন":"Maroon","বেগুনি":"Purple","কমলা":"Orange","প্রিভিউ":"Preview","ডিফল্ট সবুজে ফেরান":"Reset to default green",
+"নিজের পছন্দের রং বানান।":"Create your own colors.","মূল রং (হেডার, বাটন)":"Main color (header, buttons)","হাইলাইট রং":"Highlight color","হালকা ব্যাকগ্রাউন্ড":"Light background",
+"অ্যানালিটিক্স":"Analytics","ভিজিটর গোনা বা বিজ্ঞাপনের ট্র্যাকিং এখানে নয়, Google/Meta-র নিজস্ব ড্যাশবোর্ডে দেখতে হয়। আইডি বসালে শপ নিজে থেকে তাদের কাছে ডেটা পাঠাবে।":"Visitor counts and ad tracking are not here; view them in Google/Meta's own dashboards. Once you enter an ID, the shop sends data to them automatically.",
+"খালি থাকলে কিছুই চালু হবে না। চালু করলে কাস্টমার \"WhatsApp-এ অর্ডার\" চাপলে একটি Lead ইভেন্ট যাবে।":"Nothing is enabled if empty. When enabled, a Lead event is sent when a customer places an order.","বিকল্প: Meta Pixel চালু করলে Facebook রিমার্কেটিং করতে পারবেন (অ্যানালিটিক্স পেজ দেখুন)।":"Tip: with Meta Pixel on, you can do Facebook remarketing (see the Analytics page).","১৫-১৬ ডিজিটের সংখ্যা":"15-16 digit number",
+"ল্যান্ডিং পেজ (সরাসরি লিংক)":"Landing pages (direct links)","প্রতিটি প্রোডাক্টের নিজস্ব লিংক আছে। Facebook বিজ্ঞাপন বা পোস্টে এই লিংক দিলে ক্রেতা সরাসরি ওই প্রোডাক্ট পেজে যাবে।":"Every product has its own link. Use it in a Facebook ad or post and customers go straight to that product page.","লিংক কপি করুন":"Copy link",
+"আলাদা অ্যাপ স্টোরের অ্যাপ নয়, কিন্তু ক্রেতা শপটি ফোনের হোম স্ক্রিনে অ্যাপের মতো রাখতে পারবে।":"It is not an app-store app, but customers can keep the shop on their phone's home screen like an app.","ফোনের Chrome-এ আপনার শপ খুলুন।":"Open your shop in Chrome on the phone.","উপরের ডানে ⋮ মেনু চাপুন।":"Tap the ⋮ menu at the top right.","(বা Install app) চাপুন।":"(or Install app).",
+"এর জন্য শপের ফোল্ডারে manifest.webmanifest ফাইলটি আর ys-Photoroom.png লোগো থাকতে হবে। Play Store/App Store-এ দেওয়ার মতো অ্যাপ এখান থেকে হয় না।":"For this, the shop folder must contain manifest.webmanifest and the ys-Photoroom.png logo. An app for the Play Store/App Store cannot be made from here.","এর জন্য শপের ফোল্ডারে":"For this, the shop folder must contain","ফাইলটি আর":"and the","লোগো থাকতে হবে। Play Store/App Store-এ দেওয়ার মতো অ্যাপ এখান থেকে হয় না।":"logo. An app for the Play Store/App Store cannot be made from here.",
+"ক্রেতা কার্টে কোড দিলে ডিসকাউন্ট পাবে। কোডগুলো সাইটের ডেটা ফাইলে থাকে, তাই কেউ চাইলে দেখতে পারে। গোপন কোড বা একবারের কোড এখানে চলবে না।":"Customers get a discount when they enter a code in the cart. Codes are stored in the site's data file, so anyone can see them. Secret or one-time codes will not work here.","কোড":"Code","ধরন":"Type","শতকরা (%)":"Percent (%)","নির্দিষ্ট টাকা (৳)":"Fixed amount (৳)","ন্যূনতম অর্ডার ৳":"Minimum order ৳","চালু":"Active",
+"সোশ্যাল":"Social","ব্যাকআপ":"Backup","ব্যাকআপ ডাউনলোড (data.json)":"Download backup (data.json)","ব্যাকআপ থেকে ফেরত আনুন":"Restore from backup","ব্যাকআপ লোড হয়েছে। পাবলিশ করলে সাইটে যাবে।":"Backup loaded. It will go live when you publish.","ফাইলটি সঠিক নয়।":"The file is not valid.","ছবিটি পড়া যায়নি। JPG বা PNG দিন।":"Could not read the image. Use JPG or PNG.",
+"পাবলিশ করা হয়নি":"Not published","● সেভ করা হয়নি":"● Not saved","● পাবলিশ করা হয়নি":"● Not published","সেভ হয়েছে, সাইটে লাইভ":"Saved, live on the site","ডেটা সেভ হচ্ছে…":"Saving data…","শুরু হচ্ছে…":"Starting…","প্রস্তুত।":"Ready.","সফল! শপে এখনই দেখা যাবে।":"Success! It is live in the shop now.","সফল! 1–2 মিনিটের মধ্যে সাইটে দেখা যাবে (না দেখলে Ctrl+F5 চাপুন)।":"Success! It will appear on the site within 1–2 minutes (press Ctrl+F5 if you don't see it).",
+"এখানে সেভ করলেই পরিবর্তন শপে সাথে সাথে দেখা যাবে, আলাদা করে GitHub-এ কিছু করতে হবে না।":"Changes go live in the shop as soon as you save here. Nothing needs to be done on GitHub.","এখানে সেভ করলে পরিবর্তন সাইটে যাবে।":"Changes go to the site when you save here.","এখনই পাবলিশ করুন":"Publish now","পাবলিশ করুন":"Publish","পাবলিশ হবে":"Will publish","এখানে":"here",
+"এই ব্রাউজারে সেভ করা যাচ্ছে না।":"Cannot save in this browser.","টোকেন ভুল বা মেয়াদ শেষ":"token wrong or expired","অনুমতি নেই":"no permission","আর টোকেন দিন।":"and token.",
+"এই অ্যাডমিন পেজেও":"on this admin page too",
+"বুকিং":"Bookings","সময় ঠিক করে সার্ভিস বুক করার ফিচার। জামা-কাপড় ও পারফিউমের দোকানে এর দরকার নেই, তাই এটি যোগ করা হয়নি।":"A feature to book a service at a set time. A clothing and perfume shop does not need it, so it was not added.","সরাসরি কথা বলতে শপে WhatsApp ও লাইভ চ্যাট বাটন আছে।":"For direct conversation, the shop has WhatsApp and live chat buttons.",
+"ছোট ভিডিও ফিডের জন্য ভিডিও রাখার জায়গা আর সার্ভার লাগে। GitHub Pages-এ এটা সম্ভব নয়।":"A short-video feed needs video storage and a server. This is not possible on GitHub Pages.","বিকল্প: Facebook/YouTube-এ ভিডিও দিয়ে তার লিংক শেয়ার করুন।":"Alternative: post the video on Facebook/YouTube and share its link.",
+"ব্লগ এখনো বানানো হয়নি। চাইলে আলাদা কাজ হিসেবে যোগ করা যায় (পোস্ট ডেটা ফাইলে থাকবে, সার্ভার লাগবে না)।":"The blog has not been built yet. It can be added as a separate task (posts will live in the data file, no server needed).","চাইলে আমাকে বলুন।":"Tell me if you want it.",
+"কার্টে পণ্য রেখে চলে যাওয়া ক্রেতাকে মনে করিয়ে দিতে তার যোগাযোগের তথ্য আর সার্ভার লাগে। আপনার শপে ক্রেতার নাম-নম্বর জানা যায় শুধু WhatsApp-এ অর্ডার পাঠালে।":"To remind a customer who left items in the cart, you need their contact details and a server. In your shop, a customer's name and number are known only when they send an order.",
+"এটি অন্য প্ল্যাটফর্মের এক্সপার্ট ভাড়া করার সেবা। এই শপে এর কোনো ব্যবস্থা নেই।":"This is a service for hiring experts on another platform. This shop has no such feature.",
+"রাকিব, ঢাকা":"Rakib, Dhaka","ফাহিম, সিলেট":"Fahim, Sylhet","সুমন, চট্টগ্রাম":"Suman, Chattogram",
+"অ্যাডমিন":"Admin","কালেকশন":"Collection","পাবলিশ পেজ":"Publish page","এ অর্ডার":"Order on","বাংলা":"বাংলা"
+};
+const EN_RX=[[/মোট (\d+)টি। ছবি না দিলে ইমোজি দেখাবে। শেষে "পাবলিশ" চাপুন।/g,"Total $1 products. An emoji is shown if there is no image. Finally press \"Publish\"."],[/(\d+)\s*টি\b/g,"$1"],[/(\d+)টি/g,"$1"]];
+const _bd="০১২৩৪৫৬৭৮৯", _dg=s=>s.replace(/[০-৯]/g,d=>_bd.indexOf(d));
+const EN_K=Object.keys(EN_D).map(k=>[_dg(k),EN_D[k]]).sort((a,b)=>b[0].length-a[0].length).map(([k,v])=>[new RegExp("(?<![\\u0980-\\u09FF])"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![\\u0980-\\u09FF])","g"),v]);
+const EN_X=new Map(Object.keys(EN_D).map(k=>[_dg(k),EN_D[k]]));
+function trs(s){
+  if(ALANG!=="en"||typeof s!=="string"||!/[\u0980-\u09FF]/.test(s))return s;
+  let o=_dg(s); const lead=o.match(/^\s*/)[0], trail=o.match(/\s*$/)[0], core=o.trim();
+  if(EN_X.has(core))return lead+EN_X.get(core)+trail;
+  for(const [re,v] of EN_RX)o=o.replace(re,v);
+  for(const [re,v] of EN_K)o=o.replace(re,v);
+  return o;
+}
+function trDom(root){
+  if(ALANG!=="en")return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;return p&&!/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+  const L=[]; let n; while(n=w.nextNode())L.push(n);
+  L.forEach(n=>{if(/[\u0980-\u09FF]/.test(n.nodeValue)){const v=trs(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}});
+  (root.querySelectorAll?root.querySelectorAll("[placeholder],[title],[aria-label]"):[]).forEach(e=>["placeholder","title","aria-label"].forEach(a=>{const x=e.getAttribute(a);if(x&&/[\u0980-\u09FF]/.test(x)){const v=trs(x);if(v!==x)e.setAttribute(a,v)}}));
+}
+if(ALANG==="en"){
+  document.documentElement.lang="en"; document.title="Yathiq Shop Admin";
+  const _al=window.alert.bind(window), _cf=window.confirm.bind(window);
+  window.alert=m=>_al(trs(String(m))); window.confirm=m=>_cf(trs(String(m)));
+  let _q=false;
+  new MutationObserver(()=>{if(_q)return;_q=true;requestAnimationFrame(()=>{trDom(document.body);_q=false})}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["placeholder","title","aria-label"]});
+  setTimeout(()=>trDom(document.body),0);
+}
+function setALang(){
+  if(typeof dirty!=="undefined"&&dirty&&!confirm(ALANG==="en"?"Unsaved changes will be lost. Continue?":"সেভ না করা পরিবর্তন হারিয়ে যাবে। চালিয়ে যাবেন?"))return;
+  try{localStorage.setItem("ys_alang",ALANG==="en"?"bn":"en")}catch(e){} location.reload();
+}
+
 const C=window.YS_CFG||{}, CLOUD=!!(C.url&&C.key);
 let SES=null; try{SES=JSON.parse(localStorage.getItem("ys_ses")||"null")}catch(e){}
 const saveSes=()=>{try{SES?localStorage.setItem("ys_ses",JSON.stringify(SES)):localStorage.removeItem("ys_ses")}catch(e){}};
@@ -305,6 +403,7 @@ $("#lgf").onsubmit=async e=>{
   catch(err){$("#lge").textContent=err.message}
   $("#lgb").disabled=false;
 };
+["#alang","#alang2"].forEach(i=>{const e=$(i);e.textContent=ALANG==="en"?"বাংলা":"English";e.onclick=setALang});
 $("#logout").onclick=()=>{SES=null;saveSes();location.reload()};
 const STAT={vt:0,vd:0};
 async function cnt(path){const r=await sb(path,{headers:{Prefer:"count=exact",Range:"0-0"}});return +((r.headers.get("content-range")||"").split("/")[1])||0}
